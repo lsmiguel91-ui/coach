@@ -51,8 +51,10 @@ ramas remotas; no estorba.
 **Funcionando al 100%:**
 
 - App publicada y sincronizando con Drive.
-- Plan separado en `plan.json`; el service worker no lo cachea. Versión interna **v10**; él ve «App actualizada 18-nov-2026» (se ve junto al
+- Plan separado en `plan.json`; el service worker no lo cachea. Versión interna **v11**; él ve «App actualizada 29-nov-2026» (se ve junto al
   estado de sincronización; `APP_VERSION` en index.html y `VERSION` en sw.js van siempre iguales).
+- **Enlace «¿Cómo estuvo tu día? →»** (v11, 29-nov): en el día de hoy, con la sesión completada, en
+  descanso o desde las 19:00, abre el registro de 10 segundos de la app Diario.
 - **Sincronización segura entre dispositivos** (v7 y v8, 15-nov): antes de subir, la app lee
   Drive y combina **campo por campo** con la hora de edición de cada uno (`t`); en datos viejos
   sin `t`, un vacío nunca pisa un valor lleno. Al escribir se guarda solo el campo tocado. No se
