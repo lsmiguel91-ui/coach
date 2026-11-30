@@ -2442,7 +2442,7 @@
   ],
   "hora": "Madrugada",
   "tips": [
-   "Esta semana mantiene la misma carga: dormiste menos de 6.5 h tres días y la rodilla marcó 1/10 dos veces. Si duermes 6.5 h o más, la próxima semana se sube.",
+   "Trote y fondo se mantienen: el sábado el pulso promedio salió en 149, casi en el tope de 150. Cuando salga en 145 o menos dos semanas seguidas, se suben.",
    "Pasos cortos y rápidos: el sábado llegaste a 169, sigue así.",
    "Completa los 5 min de enfriamiento a 6 km/h."
   ]
@@ -2450,9 +2450,9 @@
  "2026-12-01": {
   "t": "intervalos",
   "ic": "⚡",
-  "tit": "Intervalos 4×400 m @12.5",
-  "dur": "40 min",
-  "obj": "4 series de 400 m a 12.5 km/h · 1% · descanso 2 min caminando a 5-6 km/h · RPE esperado 6-7",
+  "tit": "Intervalos 5×400 m @12.5",
+  "dur": "44 min",
+  "obj": "5 series de 400 m a 12.5 km/h · 1% · descanso 2 min caminando a 5-6 km/h · RPE esperado 6-7",
   "bloques": [
    {
     "f": "Antes",
@@ -2511,6 +2511,12 @@
       "n": "Serie 4",
       "d": "400 m @ 12.5 km/h · 1% → 2 min a 5-6 km/h",
       "k": 1
+     },
+     {
+      "n": "Serie 5",
+      "d": "400 m @ 12.5 km/h · 1% → 2 min a 5-6 km/h",
+      "k": 1,
+      "c": ""
      }
     ]
    },
@@ -2526,7 +2532,7 @@
    }
   ],
   "tips": [
-   "La semana pasada los 400 m salieron a RPE 6 y potencia 259 W: muy bien. Se mantienen por el sueño corto; si duermes mejor, la próxima semana se avanza.",
+   "Sube 1 serie: la semana pasada los 400 m salieron a RPE 6 y potencia 259 W. Si la serie 5 te cuesta más de RPE 8, déjala en 4 y anótalo.",
    "Anota la potencia media de las series (Intervalos → Carrera → fila Total)."
   ],
   "hora": "Madrugada"
@@ -2659,9 +2665,9 @@
  "2026-12-03": {
   "t": "ritmo",
   "ic": "⏱️",
-  "tit": "Ritmo 2×1 km @12.0",
+  "tit": "Ritmo 2×1 km @12.2",
   "dur": "40 min",
-  "obj": "2 bloques de 1 km a 12.0 km/h · descanso 2:30 trotando a 6 · 1.5% · RPE esperado 7",
+  "obj": "2 bloques de 1 km a 12.2 km/h · descanso 2:30 trotando a 6 · 1.5% · RPE esperado 7",
   "bloques": [
    {
     "f": "Antes",
@@ -2705,12 +2711,12 @@
     "items": [
      {
       "n": "Bloque 1",
-      "d": "1 km @ 12.0 km/h · 1.5% → 2:30 a 6 km/h",
-      "c": "Cada bloque dura 5:00. Medio punto por debajo de lo habitual para volver sin forzar. Pasos cortos y rápidos."
+      "d": "1 km @ 12.2 km/h · 1.5% → 2:30 a 6 km/h",
+      "c": "Cada bloque dura 4:55. Ritmo firme pero controlado: debes poder decir 2-3 palabras. Pasos cortos y rápidos."
      },
      {
       "n": "Bloque 2",
-      "d": "1 km @ 12.0 km/h · 1.5% → 2:30 a 6 km/h",
+      "d": "1 km @ 12.2 km/h · 1.5% → 2:30 a 6 km/h",
       "k": 1
      }
     ]
@@ -2727,7 +2733,7 @@
    }
   ],
   "tips": [
-   "El 26-nov los 2 bloques salieron a RPE 6. Se mantienen por el sueño corto; si duermes 6.5 h o más, la próxima semana vuelves a 3 × 1 km."
+   "Sube 0.2 km/h: el 26-nov los 2 bloques salieron a RPE 6. Si el bloque 2 sale a RPE 8 o menos, la próxima semana se agrega distancia."
   ],
   "hora": "Madrugada"
  },
@@ -2762,7 +2768,7 @@
      },
      {
       "n": "Peso muerto rumano",
-      "d": "3 × 10 · 14 kg por mano",
+      "d": "3 × 10 · 16 kg por mano",
       "c": "Se mantiene en 14 kg porque el viernes pasado no quedó registrado; si hoy sale fácil y limpio, la próxima semana sube a 16 kg. Rodillas apenas dobladas, cadera hacia atrás con espalda recta, mancuernas pegadas a las piernas. Sube despacio exhalando (evita el mareo).",
       "yt": "peso muerto rumano mancuernas tecnica"
      },
@@ -2794,7 +2800,8 @@
   ],
   "hora": "Madrugada",
   "tips": [
-   "El 27-nov no quedó registrada esta sesión: anótala aunque sea solo con las métricas."
+   "Peso muerto rumano sube a 16 kg. Si la última serie pierde técnica (espalda redonda), vuelve a 14 kg.",
+   "Registra esta sesión: el 27-nov no quedó anotada."
   ]
  },
  "2026-12-05": {

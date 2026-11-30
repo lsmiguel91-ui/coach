@@ -32,7 +32,7 @@ Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, ab
 6b. **Los dos tests del miércoles van siempre al inicio de la sesión, en fresco** (desde el 11-nov-2026): activación corta, test de abdominales militares, 3 min de descanso, AMRAP de push-ups, y recién después todo el trabajo de pecho. Nunca al final: un test hecho con el pecho ya cansado no mide su capacidad ni se parece a la prueba oficial. Si por el test se le cae la última serie de press o de fondos, se quita esa serie y se anota; no cuenta como retroceso.
 6c. **Los tests del 11-nov-2026 en adelante no son comparables con los anteriores**, que se tomaban al final de la sesión. El salto de esa semana no es mejora real: la línea base limpia arranca ahí. No aplicar la regla 1 (máximo ~10 % semanal) sobre ese salto ni celebrarlo como progreso.
 7. Rodilla derecha (historial de dolor medial bajo la articulación): dolor ≥3/10 → la semana siguiente baja impacto (trote → bici o caminata inclinada, sin intervalos) y avísale. 1-2/10 → mantener, no subir carga de carrera.
-8. Sueño <6.5 h varios días o Readiness bajo → no subir carga esa semana.
+8. Sueño <6.0 h en 3 o más días de la semana, o Readiness <50 en varios días → no subir carga esa semana. Entre 6.0 y 6.5 h no frena la progresión: solo se le recuerda dormir más (cambio pedido por él el 30-nov-2026).
 9. Sesión no registrada ≠ no hecha: si no hay datos, mantener esa sesión igual (no subir ni bajar) y mencionarlo.
 10. Cada 4.ª semana, descarga: -20% volumen de carrera, mismas velocidades.
 11. Protocolos que siempre van: test de la grada + foam roller antes de correr; enfriamiento anti-mareo 5 min @6 km/h al final de cada carrera.
