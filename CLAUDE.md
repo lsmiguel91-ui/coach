@@ -31,7 +31,12 @@ Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, ab
 6. Abd. militares: series fijas hasta que todas salgan limpias sin fatiga final; luego +5 reps por serie. Push-ups: mantener volumen moderado (no agotar antes del test).
 6b. **Los dos tests del miércoles van siempre al inicio de la sesión, en fresco** (desde el 11-nov-2026): activación corta, test de abdominales militares, 3 min de descanso, AMRAP de push-ups, y recién después todo el trabajo de pecho. Nunca al final: un test hecho con el pecho ya cansado no mide su capacidad ni se parece a la prueba oficial. Si por el test se le cae la última serie de press o de fondos, se quita esa serie y se anota; no cuenta como retroceso.
 6c. **Los tests del 11-nov-2026 en adelante no son comparables con los anteriores**, que se tomaban al final de la sesión. El salto de esa semana no es mejora real: la línea base limpia arranca ahí. No aplicar la regla 1 (máximo ~10 % semanal) sobre ese salto ni celebrarlo como progreso.
-7. Rodilla derecha (historial de dolor medial bajo la articulación): dolor ≥3/10 → la semana siguiente baja impacto (trote → bici o caminata inclinada, sin intervalos) y avísale. 2/10 → mantener, no subir carga de carrera. **0-1/10 no frena la progresión**: se sube carga con las reglas 1-4 como cualquier semana (decisión de Luis Miguel, reiterada el 12-dic-2026: si no, nunca se sube de nivel).
+7. Rodilla derecha (historial de dolor medial bajo la articulación). Criterio acordado con Luis Miguel el 12-dic-2026; lo que manda es **cómo amanece al día siguiente**, no el pico de la sesión:
+   - **0-2/10** → progresa normal con las reglas 1-4 (un 1 o un 2 no frena: si no, nunca se sube de nivel).
+   - **3-4 en la sesión, pero al día siguiente ≤2** → termina la sesión; esa semana mantener carga de carrera, sin subir.
+   - **≥3 al día siguiente, o ≥5 en cualquier sesión** → corta la carrera ese día; los días siguientes bici o caminata inclinada hasta estar ≤2 en reposo y al levantarse; luego vuelve a la carga anterior (no a una mayor). Avisarle.
+   - **≥3 que dura más de una semana, o ≥5 que se repite** → recomendar fisioterapeuta o traumatólogo.
+   La rodilla se registra todos los días (también fuerza y descanso) para tener el dato del día siguiente.
 8. Sueño <6.0 h en 3 o más días de la semana, o Readiness <50 en varios días → no subir carga esa semana. Entre 6.0 y 6.5 h no frena la progresión: solo se le recuerda dormir más (cambio pedido por él el 30-nov-2026).
 9. **Día sin registro = no entrenó** (por trabajo u otras situaciones; él registra todo lo que hace, aclarado el 12-dic-2026). No se trata como «falta de registro» ni se le reclama. Esa sesión cuenta como no hecha: no hay datos para subirla, así que se mantiene igual la semana siguiente; tampoco suma volumen para la descarga de la regla 10.
 10. Cada 4.ª semana, descarga: -20% volumen de carrera, mismas velocidades.
@@ -59,7 +64,7 @@ Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el a
 `t` (desde v8) guarda la hora de edición de cada campo (`nota`, `ok`, `m:fcp`, `e:<id>`…): la app combina el celular y la PC campo por campo con eso. No hay que leerlo para evaluar la semana.
 
 - **`m`** = métricas del día. Los campos que se muestran dependen del tipo de sesión, no son los mismos todos los días:
-  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `intervalos`/`ritmo` → los mismos **+ pot** (potencia media de las series) · `pecho`/`abd` → fcp, fcm, rdy, sue, rpe · `piernas` → esos + rod · `descanso` → rdy, sue, rod.
+  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `intervalos`/`ritmo` → los mismos **+ pot** (potencia media de las series) · `pecho`/`abd`/`piernas` → rdy, sue, rod, rpe (sin FC desde el 12-dic-2026: en fuerza no usa el reloj y el dato no sirve) · `descanso` → rdy, sue, rod.
   Si un día viejo trae campos que su tipo ya no muestra, se conservan: no se borran.
 - **`e`** = lo registrado ejercicio por ejercicio: `{"<id>": {n:"nombre", u:"reps"|"s", v:["12","12","10"], kg:"10"}}`. El id es el nombre del ejercicio en minúsculas y sin tildes, más su posición en el día.
 - **`nota`** = texto libre, ahora opcional: los números van en `e`, la nota es para lo que no es número.
