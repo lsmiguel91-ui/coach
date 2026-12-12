@@ -103,7 +103,7 @@ Herramienta: `python3 tools/semana.py ver|copiar|validar plan.json ...`. Siempre
 
 ## Publicar
 git add plan.json && git commit && git push origin main. No toques index.html ni sw.js en la sesión semanal.
-Si alguna vez sí se cambia index.html: subir `VERSION` en sw.js y `APP_VERSION` en index.html (v10, v11…; interno, para que el teléfono no se quede con la versión vieja en caché) y poner `APP_FECHA` en index.html con la fecha de hoy ("18-nov-2026").
+Si alguna vez sí se cambia index.html: subir `VERSION` en sw.js y `APP_VERSION` en index.html (Sin números de versión (decisión del usuario, 12-dic-2026): desde la próxima publicación `APP_VERSION` y `VERSION` valen la fecha ISO de publicación (`2026-12-12`, con letra `b`, `c`… si hay otra el mismo día). Nunca decirle «vN» al usuario ni ponerlo en commits. Solo sirve para que el teléfono no se quede con la versión vieja en caché) y poner `APP_FECHA` en index.html con la fecha de hoy ("18-nov-2026").
 **Lo que él verifica es solo la fecha:** la app muestra «App actualizada DD-mmm-AAAA» junto al estado de sincronización; al publicar, decirle «verifica que diga App actualizada <fecha de hoy>». No darle números de versión ni pedirle nada en git.
 Commits con la línea: Co-Authored-By: Claude <noreply@anthropic.com>
 
