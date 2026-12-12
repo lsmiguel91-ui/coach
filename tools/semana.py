@@ -7,13 +7,51 @@
 
 Luego se editan a mano (o con Python) los campos tit/obj/dur y los "d" de cada item.
 """
-import json, sys, datetime as dt
+import json, sys, re, unicodedata, datetime as dt
 
 TIPOS = {'trote','intervalos','ritmo','fondo','pecho','piernas','abd','descanso'}
 D = lambda s: dt.date.fromisoformat(s)
 
 def cargar(f): return json.load(open(f, encoding='utf-8'))
 def guardar(f, p): json.dump(dict(sorted(p.items())), open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+NIVEL_CLAVES = {'rpe', 'fcp', 'rod', 'series', 'reps', 'sube'}
+
+def slug(t):
+    """Igual que slug() de index.html: minúsculas, sin tildes, guiones, máx. 34."""
+    t = unicodedata.normalize('NFD', str(t or '').lower())
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:34]
+
+def es_num(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+def validar_nivel(k, s):
+    """Campo opcional "nivel": condición para subir de nivel (regla 12b)."""
+    n = s.get('nivel'); err = []
+    if n is None: return err
+    if not isinstance(n, dict) or not n: return [f'{k}: nivel debe ser un objeto con al menos una condición']
+    if s.get('t') == 'descanso': err.append(f'{k}: nivel en un día de descanso')
+    for c in n:
+        if c not in NIVEL_CLAVES: err.append(f'{k}: nivel.{c} no es una clave válida ({", ".join(sorted(NIVEL_CLAVES))})')
+    for c, lo, hi in (('rpe', 1, 10), ('fcp', 60, 220), ('rod', 0, 10)):
+        if c in n and not (es_num(n[c]) and lo <= n[c] <= hi): err.append(f'{k}: nivel.{c} debe ser un número entre {lo} y {hi}')
+    if 'series' in n and n['series'] is not True: err.append(f'{k}: nivel.series solo puede ser true')
+    if 'sube' in n and not (isinstance(n['sube'], str) and n['sube'].strip()): err.append(f'{k}: nivel.sube debe ser un texto')
+    if 'reps' in n:
+        reps = n['reps'] if isinstance(n['reps'], list) else [n['reps']]
+        nombres, ids, i = [], [], 0
+        for b in s.get('bloques', []):
+            for it in b.get('items', []):
+                nombres.append(slug(it.get('n'))); ids.append(f"{slug(it.get('n'))}-{i}"); i += 1
+        for r in reps:
+            if not isinstance(r, dict) or not isinstance(r.get('ej'), str) or not (es_num(r.get('min')) and r['min'] > 0):
+                err.append(f'{k}: nivel.reps necesita {{"ej": "<ejercicio>", "min": <número>}}'); continue
+            e = slug(r['ej'])
+            if not e or not (r['ej'] in ids or any(e in x for x in nombres)):
+                err.append(f'{k}: nivel.reps.ej "{r["ej"]}" no coincide con ningún ejercicio del día')
+    if s.get('t') in ('pecho', 'abd', 'piernas') and 'fcp' in n: err.append(f'{k}: nivel.fcp en fuerza (ese día no se registra FC prom)')
+    if s.get('t') == 'intervalos' and 'fcp' in n: err.append(f'{k}: nivel.fcp en intervalos (ya no se registra FC prom)')
+    return err
 
 def validar(p):
     err = []
@@ -28,6 +66,7 @@ def validar(p):
             if 'f' not in b or 'items' not in b: err.append(f'{k}: bloque mal formado')
             for it in b.get('items', []):
                 if 'n' not in it or 'd' not in it: err.append(f'{k}: item sin n/d')
+        err += validar_nivel(k, s)
     return err
 
 if __name__ == '__main__':

@@ -82,6 +82,11 @@ textarea:focus,input:focus{outline:none;border-color:#5F829B;}
 .yt{flex-shrink:0;align-self:flex-start;font-size:11px;color:#C0392B;font-weight:600;border:1px solid #E7C1BC;border-radius:6px;padding:3px 7px;text-decoration:none;background:#FFFFFF !important;}
 .tip{font-size:12px;line-height:1.55;background:#EEF3F7 !important;border-left:3px solid #8DA9BD;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:10px;color:#3E4C58;}
 .warn{font-size:12px;line-height:1.55;background:#FBF3E4 !important;border-left:3px solid #E0A93B;border-radius:0 8px 8px 0;padding:8px 10px;margin-top:10px;color:#8A5A12;}
+.nivel{font-size:13px;font-weight:600;line-height:1.5;border-radius:0 8px 8px 0;padding:9px 11px;margin-top:10px;}
+.nivel.ok{background:#E7F4EA !important;border-left:3px solid #3C9A5F;color:#1E6B34;}
+.nivel.pend{background:#F0F7F1 !important;border-left:3px dashed #3C9A5F;color:#2C6B3F;}
+.nivel.no{background:#F2F0EC !important;border-left:3px solid #A89A82;color:#5A5040;}
+.nivel.falta{background:#FBF3E4 !important;border-left:3px solid #E0A93B;color:#8A5A12;}
 .hist{font-size:12px;line-height:1.55;background:#F7FAFC !important;border:1px dashed #B9C9D6;border-radius:10px;padding:9px 10px;margin-bottom:10px;}
 .hist b{color:#5F829B;}
 .muted{color:#7B8894;font-size:12px;}
@@ -164,7 +169,7 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
 <script>
 // La URL del Apps Script NO va en el código: el repositorio es público y ese endpoint
 // no tiene autenticación. Se pide una vez por dispositivo y queda en localStorage.
-const APP_VERSION='v13'; // igual que VERSION en sw.js (interno, para el caché)
+const APP_VERSION='v14'; // igual que VERSION en sw.js (interno, para el caché)
 const APP_FECHA='12-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='coach_gas_url';
 let SCRIPT_URL=(()=>{try{return localStorage.getItem(SK_URL)||'';}catch(e){return '';}})();
@@ -336,13 +341,14 @@ function cambio(el){
   else return;
   const ahora=new Date().toISOString();d.t[c]=ahora;d.f=ahora;edSeq++;guardarLocal();marcarPend(true);
   const st=document.getElementById('nst');if(st)st.textContent='Guardando…';
+  pintarNivel();
   clearTimeout(timer);timer=setTimeout(subirYa,1200);
 }
 // Sube lo escrito; también se llama al salir de la app para no esperar el temporizador.
 async function subirYa(){clearTimeout(timer);timer=null;const ok=await guardarDrive();
   const st=document.getElementById('nst');if(st)st.textContent=ok?'✓ Drive':'⚠ Solo en este equipo';pintarCal();}
 async function completar(){const d=dia(selDia);d.t=d.t||{};d.ok=!d.ok;const ahora=new Date().toISOString();d.t.ok=ahora;d.f=ahora;edSeq++;
-  guardarLocal();marcarPend(true);render();await guardarDrive();}
+  guardarLocal();marcarPend(true);render();if(d.ok)avisoNivel(selDia);await guardarDrive();}
 // Si la app quedó abierta de un día para otro, vuelve al día de hoy (sin interrumpir lo que se escribe).
 let diaHoy='';
 function revisarDia(){const H=hoy();if(!diaHoy||H===diaHoy||editando())return;diaHoy=H;
@@ -435,6 +441,47 @@ function capTal(eid){
   const els=document.querySelectorAll('#dia [data-ej="'+eid+'"]');els.forEach(el=>{if(!el.value)el.value=el.placeholder;});
   if(els.length)cambio(els[0]);
 }
+// ---------- nivel ganado (regla 12b) ----------
+// La sesión puede traer en plan.json "nivel": la condición para subir la próxima semana.
+// Se evalúa al vuelo con lo registrado en m y e; no se guarda nada nuevo en Drive.
+const numV=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(x)?null:x;};
+const fmtN=x=>String(x).replace('.',',');
+function ejsDe(p){const out=[];let ne=0;(p.bloques||[]).forEach(b=>(b.items||[]).forEach(x=>out.push({eid:idEj(x.n,ne++),x})));return out;}
+function buscaEj(p,ej){const L=ejsDe(p),s=slug(ej);if(!s)return null;
+  return L.find(o=>o.eid===ej)||L.find(o=>slug(o.x.n)===s)||L.find(o=>slug(o.x.n).indexOf(s)>=0)||null;}
+const diaQue=k=>k===hoy()?'hoy':k===addD(hoy(),1)?'mañana':'el '+fLarga(k);
+function evalNivel(k){
+  const p=PLAN[k],N=p&&p.nivel;if(!N||typeof N!=='object'||Array.isArray(N))return null;
+  const d=(datos.dias||{})[k]||{},m=d.m||{},e=d.e||{};
+  // Sin nada registrado todavía no se dice nada (el primer tip ya explica la condición).
+  if(!d.ok&&!Object.values(m).some(x=>String(x||'').trim())&&!Object.keys(e).length)return null;
+  const falta=[],no=[];
+  const tope=(id,lab,max)=>{if(max==null)return;const v=numV(m[id]);if(v==null)falta.push(lab);else if(v>max)no.push(lab+' '+fmtN(v)+', el tope era '+fmtN(max));};
+  tope('rpe','esfuerzo',numV(N.rpe));tope('fcp','FC promedio',numV(N.fcp));
+  const rodMax=numV(N.rod);tope('rod','rodilla de hoy',rodMax);
+  [].concat(N.reps||[]).forEach(r=>{const o=r&&r.ej?buscaEj(p,String(r.ej)):null,min=r?numV(r.min):null;if(!o||min==null)return;
+    const nom=o.x.n,cp=capDe(o.x),v=((e[o.eid]||{}).v)||[],ns=Math.max(cp?cp.ns:1,v.length,1),vac=[],baj=[];
+    for(let i=0;i<ns;i++){const x=numV(v[i]);if(x==null)vac.push(i+1);else if(x<min)baj.push(ns>1?'serie '+(i+1)+' con '+fmtN(x):fmtN(x));}
+    if(baj.length)no.push(nom+': '+baj.join(', ')+'; el mínimo era '+fmtN(min));
+    else if(vac.length)falta.push(vac.length===ns?'repeticiones de '+nom:(vac.length>1?'series ':'serie ')+vac.join(', ')+' de '+nom);});
+  if(N.series&&!d.ok)falta.push('marcar la sesión completa (todas las series)');
+  const sube=N.sube?'la próxima semana '+esc(N.sube):'la próxima semana sube de nivel';
+  if(no.length)return {c:'no',t:'Se mantiene: '+esc(no.join('; '))+'.'};
+  if(falta.length)return {c:'falta',t:'Para saber si ganaste el nivel falta registrar: '+esc(falta.join(', '))+'.'};
+  if(rodMax!=null){const k2=addD(k,1),r2=numV((((datos.dias||{})[k2]||{}).m||{}).rod);
+    if(r2==null)return {c:'pend',t:'✓ Nivel ganado si '+diaQue(k2)+' la rodilla amanece en '+fmtN(rodMax)+' o menos: '+sube+'.'};
+    if(r2>rodMax)return {c:'no',t:'Se mantiene por la rodilla: al día siguiente amaneció en '+fmtN(r2)+', el tope era '+fmtN(rodMax)+'.',rod:1};
+    return {c:'ok',t:'✓ Nivel ganado: '+sube+'. La rodilla amaneció en '+fmtN(r2)+'.',rod:1};}
+  return {c:'ok',t:'✓ Nivel ganado: '+sube+'.'};
+}
+// Pinta el resultado del día abierto y, si ayer dependía de la rodilla de hoy, el de ayer.
+function pintarNivel(){const k=selDia;if(!k)return;
+  const a=document.getElementById('nv-dia'),b=document.getElementById('nv-ayer');
+  if(a){const r=evalNivel(k);a.innerHTML=r?'<div class="nivel '+r.c+'">'+r.t+'</div>':'';}
+  if(b){const ay=addD(k,-1),N=PLAN[ay]&&PLAN[ay].nivel,r=N&&numV(N.rod)!=null?evalNivel(ay):null;
+    b.innerHTML=r&&r.c!=='falta'?'<div class="nivel '+r.c+'"><b>Sesión de ayer ('+fLarga(ay)+'):</b> '+r.t+'</div>':'';}
+}
+function avisoNivel(k){const r=evalNivel(k);if(r)toast(r.t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));}
 function abrir(k,noScroll){
   selDia=k;if(parseISO(k).getMonth()!==vMes.getMonth()||parseISO(k).getFullYear()!==vMes.getFullYear())vMes=new Date(parseISO(k).getFullYear(),parseISO(k).getMonth(),1);
   pintarCal();
@@ -450,17 +497,19 @@ function abrir(k,noScroll){
     const tipoDia=p?p.t:'trote';
     h+='<div class="gl">⌚ '+(CORRER.includes(tipoDia)?'DATOS GARMIN':'DATOS DE LA SESIÓN')+'</div><div class="gg">'+camposDe(tipoDia).map(([id,l,u])=>`<label><span>${l}</span><input id="g-${id}" inputmode="decimal" placeholder="${u}" value="${esc((d.m||{})[id])}" oninput="cambio(this)"></label>`).join('')+'</div>';
   }
+  h+='<div id="nv-ayer"></div>';
   if(p){let ne=0;(p.bloques||[]).forEach(b=>{h+=`<div class="ph">${b.f}</div>`;
       (b.items||[]).forEach(x=>{const eid=idEj(x.n,ne++),cp=capDe(x);
         h+=`<div class="ex"><span class="b${x.k?' k':''}"></span><div class="x"><div class="n">${x.n}</div><div class="q">${x.d}</div>${x.c?'<div class="c">'+x.c+'</div>':''}${cp?capHTML(eid,x.n,cp,(d.e||{})[eid]):''}</div>${x.yt?`<a class="yt" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.yt)}">▶ YouTube</a>`:''}</div>`;});});
     (p.tips||[]).forEach(t=>h+=`<div class="tip">💡 ${t}</div>`);
     if(['trote','intervalos','ritmo','fondo'].includes(p.t))h+='<div class="warn">🛡️ Rodilla: dolor ≥3/10 antes o durante → paras. Si al día siguiente duele en gradas, la próxima carrera pasa a bici o caminata.</div>';
     if(p.t!=='descanso')h+=`<button class="btn ${d.ok?'done':''}" onclick="completar()">${d.ok?'✓ Sesión completada':'Marcar sesión completa ✓'}</button>`;
+    h+='<div id="nv-dia"></div>';
     // Acceso al diario de 10 segundos (app Diario): hoy, con la sesión hecha, en descanso o de noche.
     if(k===hoy()&&(d.ok||p.t==='descanso'||new Date().getHours()>=19))h+='<a class="lnk-diario" href="https://lsmiguel91-ui.github.io/desarrollo/?registro" target="_blank" rel="noopener">¿Cómo estuvo tu día? →</a>';
   } else if(!hs.length) h+='<div class="muted">No hay plan ni registro para este día.</div>';
   h+='</div>';
-  document.getElementById('dia').innerHTML=h;
+  document.getElementById('dia').innerHTML=h;pintarNivel();
   if(!noScroll)document.getElementById('dia').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -471,6 +520,7 @@ function refrescarCampos(){
   document.querySelectorAll('#dia input[id^="g-"]').forEach(el=>pon(el,(d.m||{})[el.id.slice(2)]));
   document.querySelectorAll('#dia input[data-ej]').forEach(el=>{const o=(d.e||{})[el.dataset.ej]||{};pon(el,el.dataset.i==='kg'?o.kg:(o.v||[])[+el.dataset.i]);});
   const b=document.querySelector('#dia button[onclick="completar()"]');if(b){b.classList.toggle('done',!!d.ok);b.textContent=d.ok?'✓ Sesión completada':'Marcar sesión completa ✓';}
+  pintarNivel();
 }
 
 // ---------- notas fijas con teclado abierto ----------
