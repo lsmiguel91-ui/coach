@@ -48,7 +48,7 @@ Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, ab
     - Pecho y piernas con peso: «si completas todas las series con técnica limpia y esfuerzo 8 o menos, la próxima semana sube ~+2 kg (o +2 repeticiones)», un solo cambio por ejercicio (regla 1). En piernas, además, con la rodilla en 2 o menos al día siguiente.
     - Push-ups: el volumen se mantiene moderado (regla 6); su avance se mide en el test AMRAP del miércoles contra la meta 48.
     Los datos para decidirlo salen de `e` (repeticiones y kg por serie) y de `rpe`.
-    **La rutina del domingo llena también el campo `nivel`** de esa sesión (ver «Formato de una sesión») con la misma condición del primer tip, para que la app le avise sola al guardar si ganó el nivel. Tip y `nivel` deben decir lo mismo. Si ese día no corresponde subir (descarga, rodilla, sueño), no se pone `nivel`.
+    **La rutina del domingo llena también el campo `nivel`** de esa sesión (ver «Formato de una sesión») con la misma condición del primer tip, para que la app le avise sola al guardar si ganó el nivel. Tip y `nivel` deben decir lo mismo; el primer tip empieza con «Para subir de nivel…» y `semana.py validar` avisa (sin bloquear) si hay tip sin `nivel` o `nivel` sin ese tip. Si ese día no corresponde subir (descarga, rodilla, sueño), no se pone `nivel`.
 
 ## Cómo se leen y registran las métricas (cinta + Garmin)
 Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el acelerómetro de muñeca: subestima la carrera rápida y sobreestima la caminata. Por eso **el ritmo que muestra Garmin en cinta no sirve** para evaluar progreso.
@@ -71,7 +71,7 @@ Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el a
 `t` (desde v8) guarda la hora de edición de cada campo (`nota`, `ok`, `m:fcp`, `e:<id>`…): la app combina el celular y la PC campo por campo con eso. No hay que leerlo para evaluar la semana.
 
 - **`m`** = métricas del día. Los campos que se muestran dependen del tipo de sesión, no son los mismos todos los días:
-  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `ritmo` → los mismos **+ pot** (potencia media) · `intervalos` → fcm, dist, rdy, sue, rod, rpe (sin FC prom, cadencia ni potencia desde el 12-dic-2026) · `pecho`/`abd`/`piernas` → rdy, sue, rod, rpe (sin FC desde el 12-dic-2026: en fuerza no usa el reloj y el dato no sirve) · `descanso` → rdy, sue, rod.
+  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `ritmo` → los mismos **+ pot** (potencia media) · `intervalos` → fcm, dist, rdy, sue, rod, rpe (sin FC prom, cadencia ni potencia desde el 12-dic-2026) · `pecho`/`abd`/`piernas` → rdy, sue, rod, rpe (sin FC desde el 12-dic-2026: en fuerza no usa el reloj y el dato no sirve) · `descanso` → rdy, sue, rod (la app las muestra desde v15; antes en descanso no aparecían casillas).
   Si un día viejo trae campos que su tipo ya no muestra, se conservan: no se borran.
 - **`e`** = lo registrado ejercicio por ejercicio: `{"<id>": {n:"nombre", u:"reps"|"s", v:["12","12","10"], kg:"10"}}`. El id es el nombre del ejercicio en minúsculas y sin tildes, más su posición en el día.
 - **`nota`** = texto libre, ahora opcional: los números van en `e`, la nota es para lo que no es número.
@@ -94,7 +94,7 @@ Para forzarlo desde plan.json: `"cap":{"u":"reps","ns":4,"v":"8","kg":"10"}` en 
 `{"rpe":8, "fcp":145, "rod":2, "series":true, "reps":{"ej":"<nombre del ejercicio>","min":20}, "sube":"pasa a 12,8 km/h"}`
 - `rpe` / `fcp`: tope de esfuerzo y de FC promedio de ese día (cumple si lo registrado es ≤ tope). `fcp` solo en trote, fondo y ritmo.
 - `rod`: tope de rodilla, el del día y **el del día siguiente** (regla 7); mientras no registre el del día siguiente, la app dice «Nivel ganado si mañana la rodilla amanece en 2 o menos».
-- `series: true`: exige la sesión marcada completa (todas las series hechas).
+- `series: true`: exige la sesión marcada completa. **En intervalos, marcar la sesión completa = hizo todas las series** (acordado con Luis Miguel el 12-dic-2026; las series en km/h no tienen casillas): si le faltó una, no la marca completa y lo anota en la nota.
 - `reps`: un objeto o una lista; `ej` es el nombre del ejercicio del día (o una parte única de él) y `min` las repeticiones mínimas **en cada serie** registrada en `e`.
 - `sube`: completa la frase «la próxima semana …» (p. ej. «pasa a 12,8 km/h», «+5 repeticiones por serie»).
 Sin `nivel`, la app no muestra nada. No se guarda nada nuevo en Drive: se calcula al vuelo. `semana.py validar` revisa claves, rangos y que `ej` exista en el día.

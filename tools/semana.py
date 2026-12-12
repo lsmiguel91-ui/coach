@@ -53,6 +53,16 @@ def validar_nivel(k, s):
     if s.get('t') == 'intervalos' and 'fcp' in n: err.append(f'{k}: nivel.fcp en intervalos (ya no se registra FC prom)')
     return err
 
+def avisos(p):
+    """Advertencias (no errores): el primer tip «Para subir de nivel…» y "nivel" van juntos (regla 12b)."""
+    av = []
+    for k, s in sorted(p.items()):
+        if s.get('t') == 'descanso': continue
+        tip = str((s.get('tips') or [''])[0]).strip().lower().startswith('para subir de nivel')
+        if tip and not s.get('nivel'): av.append(f'AVISO {k}: el primer tip dice «Para subir de nivel…» pero la sesión no tiene "nivel"')
+        if s.get('nivel') and not tip: av.append(f'AVISO {k}: tiene "nivel" pero el primer tip no empieza con «Para subir de nivel…»')
+    return av
+
 def validar(p):
     err = []
     for k, s in p.items():
@@ -85,4 +95,6 @@ if __name__ == '__main__':
             if ko in p: p[kd] = json.loads(json.dumps(p[ko]))
         guardar(f, p); print('copiada', o, '->', d)
     elif cmd == 'validar':
-        e = validar(p); print('OK' if not e else '\n'.join(e)); sys.exit(1 if e else 0)
+        e = validar(p); a = avisos(p)
+        if a: print('\n'.join(a))
+        print('OK' if not e else '\n'.join(e)); sys.exit(1 if e else 0)

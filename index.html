@@ -169,7 +169,7 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
 <script>
 // La URL del Apps Script NO va en el código: el repositorio es público y ese endpoint
 // no tiene autenticación. Se pide una vez por dispositivo y queda en localStorage.
-const APP_VERSION='v14'; // igual que VERSION en sw.js (interno, para el caché)
+const APP_VERSION='v15'; // igual que VERSION en sw.js (interno, para el caché)
 const APP_FECHA='12-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='coach_gas_url';
 let SCRIPT_URL=(()=>{try{return localStorage.getItem(SK_URL)||'';}catch(e){return '';}})();
@@ -493,9 +493,11 @@ function abrir(k,noScroll){
   if(hs.length){h+='<div class="hist"><b>Registro de versiones anteriores</b><br>'+hs.map(x=>`${tipoHist(x.id)} <b>${nombreId(x.id)}</b> (sem ${rangoDeSem(x.w)})${x.ok?' ✓':''}: ${esc(x.txt)}`).join('<br><br>')+'</div>';}
   const editable=!!p||!!d.nota;
   if(p&&p.t!=='descanso'||d.nota){
-    h+=`<div class="notas-ph" id="notas-ph"></div><div class="notas" id="notas"><div class="l"><span>📝 NOTAS</span><span class="st" id="nst"></span></div><textarea id="nota" oninput="cambio(this)" onfocus="fijarNotas(true)" onblur="fijarNotas(false)" placeholder="Cómo te sentiste, series, rodilla, lo que quieras anotar…">${esc(d.nota)}</textarea></div>`;
+    h+=`<div class="notas-ph" id="notas-ph"></div><div class="notas" id="notas"><div class="l"><span>📝 NOTAS</span><span class="st" id="nst"></span></div><textarea id="nota" oninput="cambio(this)" onfocus="fijarNotas(true)" onblur="fijarNotas(false)" placeholder="Cómo te sentiste, series, rodilla, lo que quieras anotar…">${esc(d.nota)}</textarea></div>`;}
+  // En descanso solo van sus casillas (Readiness, sueño, rodilla): la rodilla se registra todos los días (regla 7).
+  if(p||d.nota){
     const tipoDia=p?p.t:'trote';
-    h+='<div class="gl">⌚ '+(CORRER.includes(tipoDia)?'DATOS GARMIN':'DATOS DE LA SESIÓN')+'</div><div class="gg">'+camposDe(tipoDia).map(([id,l,u])=>`<label><span>${l}</span><input id="g-${id}" inputmode="decimal" placeholder="${u}" value="${esc((d.m||{})[id])}" oninput="cambio(this)"></label>`).join('')+'</div>';
+    h+='<div class="gl">⌚ '+(CORRER.includes(tipoDia)?'DATOS GARMIN':tipoDia==='descanso'?'DATOS DEL DÍA':'DATOS DE LA SESIÓN')+'</div><div class="gg">'+camposDe(tipoDia).map(([id,l,u])=>`<label><span>${l}</span><input id="g-${id}" inputmode="decimal" placeholder="${u}" value="${esc((d.m||{})[id])}" oninput="cambio(this)"></label>`).join('')+'</div>';
   }
   h+='<div id="nv-ayer"></div>';
   if(p){let ne=0;(p.bloques||[]).forEach(b=>{h+=`<div class="ph">${b.f}</div>`;
