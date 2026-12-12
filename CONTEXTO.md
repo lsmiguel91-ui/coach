@@ -1,6 +1,6 @@
 # Contexto del proyecto — Coach de Luis Miguel
 
-Estado al **18 de noviembre de 2026**. Este archivo cuenta **qué hay y cómo se llegó aquí**.
+Estado al **12 de diciembre de 2026**. Este archivo cuenta **qué hay y cómo se llegó aquí**.
 Las reglas de trabajo (progresión semanal, lectura de métricas, estructura de datos, formato
 de `plan.json`) viven en **CLAUDE.md** y mandan sobre cualquier cosa escrita aquí.
 Si cambia una regla, se cambia en CLAUDE.md, no en este archivo.
@@ -51,8 +51,9 @@ ramas remotas; no estorba.
 **Funcionando al 100%:**
 
 - App publicada y sincronizando con Drive.
-- Plan separado en `plan.json`; el service worker no lo cachea. Versión interna **v11**; él ve «App actualizada 29-nov-2026» (se ve junto al
+- Plan separado en `plan.json`; el service worker no lo cachea. Versión interna **v15**; él ve «App actualizada 12-dic-2026» (se ve junto al
   estado de sincronización; `APP_VERSION` en index.html y `VERSION` en sw.js van siempre iguales).
+- **v12–v15 (12-dic):** fuerza (pecho, abd, piernas) sin FC: rdy, sue, rod, rpe; intervalos sin FC promedio, cadencia ni potencia (solo FC máx, distancia, rdy, sue, rod, rpe); días de descanso muestran rdy, sue y rod para registrar la rodilla todos los días; **aviso de nivel ganado** al guardar la sesión, calculado con el campo `nivel` del plan (regla 12b), con confirmación por la rodilla del día siguiente; `semana.py validar` revisa `nivel` y avisa si no coincide con el primer tip.
 - **Enlace «¿Cómo estuvo tu día? →»** (v11, 29-nov): en el día de hoy, con la sesión completada, en
   descanso o desde las 19:00, abre el registro de 10 segundos de la app Diario.
 - **Sincronización segura entre dispositivos** (v7 y v8, 15-nov): antes de subir, la app lee
@@ -147,24 +148,12 @@ Drive. Aquí solo lo que entra en la progresión:
 
 ## 7. Pendientes
 
-1. **Gripe del 10 al 15-nov:** no entrenó; solo quedó el lunes 9. Semana 16–22 nov cargada como
-   **retorno** (~80 %): trote 20 min a 9.5, intervalos 4×400 a 12.5 (solo si el lunes FC ≤150),
-   pecho sin tests, ritmo 2×1 km a 12.0, piernas con 14 kg, fondo 25 min. Si sale a RPE ≤7,
-   la semana 23–29 vuelve al plan normal (5×600 a 12.8, 3×1 km a 12.5, 16 kg) con **tests el
-   miércoles 25**. La semana 9–15 no cuenta para la regla 1 ni para la progresión.
-1b. **Hoy 15-nov, 18:55:** primera corrida de la rutina nueva. Como la semana 16–22 ya está
-   cargada, solo debe generar el PDF de la semana de gripe. Revisar que el PDF quede en Drive.
-2. **Calibración de la cinta:** ya calibra antes de guardar y el total es confiable, pero el
-   ritmo por intervalo que muestra Garmin sigue subestimando. Las series se miden por tiempo ×
-   velocidad de banda.
-3. **25 de noviembre:** decidir si se cancela Strava. Hay un recordatorio programado
-   (id en el archivo privado). Strava no era elegible para su cuenta por despliegue
-   gradual; revisar si ya lo es.
-4. **Miércoles 11-nov:** primera sesión con los tests al inicio. Revisar si el pecho posterior
-   aguantó el volumen o hubo que quitar una serie, y dejar los números de ese día como nueva
-   línea base de push-ups y abdominales.
-5. Recordatorios vivos para él: completar los 5 min de enfriamiento, dormir 6.5 h o más, y no
-   agregar series extra a lo planificado.
+1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga.
+2. **Calibración de la cinta:** ya calibra antes de guardar y el total es confiable, pero el ritmo por intervalo que muestra Garmin sigue subestimando. Las series se miden por tiempo × velocidad de banda.
+3. **Strava:** la decisión de cancelarlo (recordatorio del 25-nov) no quedó registrada aquí; confirmarla con él.
+4. Recordatorios vivos para él: completar los 5 min de enfriamiento y dormir 6 h o más (regla 8).
+
+Cerrados el 12-dic: gripe del 10–15 nov y semana de retorno; primera corrida de la rutina (15-nov); línea base de tests (25-nov: 54 abd., 45 push-ups).
 
 ## 7b. Apps Script de Drive (18-nov-2026, solo contexto)
 
