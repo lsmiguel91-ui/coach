@@ -150,10 +150,9 @@ Drive. Aquí solo lo que entra en la progresión:
 
 1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga.
 2. **Calibración de la cinta:** ya calibra antes de guardar y el total es confiable, pero el ritmo por intervalo que muestra Garmin sigue subestimando. Las series se miden por tiempo × velocidad de banda.
-3. **Strava:** la decisión de cancelarlo (recordatorio del 25-nov) no quedó registrada aquí; confirmarla con él.
-4. Recordatorios vivos para él: completar los 5 min de enfriamiento y dormir 6 h o más (regla 8).
+3. Recordatorios vivos para él: completar los 5 min de enfriamiento y dormir 6 h o más (regla 8).
 
-Cerrados el 12-dic: gripe del 10–15 nov y semana de retorno; primera corrida de la rutina (15-nov); línea base de tests (25-nov: 54 abd., 45 push-ups).
+Cerrados el 12-dic: gripe del 10–15 nov y semana de retorno; primera corrida de la rutina (15-nov); línea base de tests (25-nov: 54 abd., 45 push-ups); Strava cancelado (confirmado por él el 12-dic): no se usa como fuente.
 
 ## 7b. Apps Script de Drive (18-nov-2026, solo contexto)
 
