@@ -42,6 +42,7 @@ Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, ab
 10. Cada 4.ª semana, descarga: -20% volumen de carrera, mismas velocidades.
 11. Protocolos que siempre van: test de la grada + foam roller antes de correr; enfriamiento anti-mareo 5 min @6 km/h al final de cada carrera.
 12. Mencionar en "obj" la velocidad, inclinación y RPE esperado; en los items, "d" = cantidades y "c" = cómo hacerlo, en palabras simples. YouTube: campo "yt" con texto de búsqueda (nunca links directos).
+12b. **Condición para subir de nivel** (pedido de Luis Miguel, 12-dic-2026): en cada sesión de carrera (trote, fondo, intervalos, ritmo) el **primer tip** dice exactamente qué tiene que pasar hoy para subir la próxima semana y a cuánto, con las reglas 2, 3, 4 y 7. Ejemplo: «Para subir de nivel: si las 5 series salen con esfuerzo 8 o menos y la rodilla amanece mañana en 2 o menos, la próxima semana pasa a 12.8 km/h». Si ese día no corresponde subir (descarga, rodilla, sueño), decirlo y por qué. Así sabe el mismo día si ganó el nivel; el domingo solo se confirma.
 
 ## Cómo se leen y registran las métricas (cinta + Garmin)
 Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el acelerómetro de muñeca: subestima la carrera rápida y sobreestima la caminata. Por eso **el ritmo que muestra Garmin en cinta no sirve** para evaluar progreso.
