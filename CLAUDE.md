@@ -87,8 +87,9 @@ Si alguna vez sí se cambia index.html: subir `VERSION` en sw.js y `APP_VERSION`
 **Lo que él verifica es solo la fecha:** la app muestra «App actualizada DD-mmm-AAAA» junto al estado de sincronización; al publicar, decirle «verifica que diga App actualizada <fecha de hoy>». No darle números de versión ni pedirle nada en git.
 Commits con la línea: Co-Authored-By: Claude <noreply@anthropic.com>
 
-## Dónde se trabaja (desde 17-nov-2026: en la nube)
-Esta app se maneja desde una sesión de Claude Code en la nube (claude.ai/code o la app Claude del celular), para poder trabajar con la PC apagada.
+## Dónde se trabaja (corregido 12-dic-2026: principal en la PC, la nube es respaldo)
+- **Principal = la PC del usuario, dentro de OFICINA PERSONAL** (carpeta `OneDrive\Oficina personal`, agentes `coach` y `sistemas`). El clon de este repo está en `C:\PERSONAL\apps\coach`, fuera de OneDrive.
+- **Nube = respaldo:** una sesión de Claude Code en la nube (claude.ai/code o la app Claude del celular) solo cuando la PC está apagada o para algo puntual. Lo que haga queda en `main` y la PC lo trae al volver.
 - **Una sola sesión a la vez.** No trabajar Coach en la PC y en la nube al mismo tiempo.
 - **Al empezar:** `git pull` de `main`. **Al terminar:** todo cambio verificado queda subido a `main`; nunca dejar trabajo solo en la VM, porque se borra.
 - **Respaldo de cada versión de la app:** el propio historial de git en `main`; no se crean tags ni se le pide nada a él en git (desde la nube los tags no se pueden subir). Los respaldos viejos de OneDrive `_versiones/COACH/` quedan como archivo histórico.
