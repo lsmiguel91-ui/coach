@@ -53,9 +53,9 @@ Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el a
 5. **FC máxima**: siempre de Estadísticas → Frecuencia cardiaca máxima, de toda la actividad. Es un techo, no se recorta al límite de un lap.
 6. **FC promedio y cadencia**, según el tipo de día:
    - Días continuos (trote, ritmo, fondo): de toda la actividad.
-   - Días con descansos (intervalos): **de las series**, no del total. Se leen en Intervalos → filtro "Carrera" → girar el teléfono a horizontal → fila Total. El promedio del total está diluido por las caminatas y no significa nada.
+   - Días con descansos (intervalos): **no se registran** FC promedio, cadencia ni potencia (desde el 12-dic-2026, decisión de Luis Miguel: sacarlas de las series exigía filtrar laps en el teléfono y no compensaba; la del total está diluida por las caminatas y no significa nada). En intervalos se registran solo FC máx, distancia de la cinta, rodilla, esfuerzo, Readiness y sueño; la progresión se decide con la regla 3 (series completas y RPE ≤8) y la velocidad de la banda.
    - Al evaluar, **no comparar la FC prom de un día de intervalos contra el umbral de 150** de la regla 2: ese umbral aplica solo a días continuos.
-7. **Potencia media de las series** (misma fila Total, en W y W/kg): es el mejor indicador de fatiga dentro de la sesión, porque no la afecta ni la calibración de la cinta ni el retardo de la FC. Si cae de forma sostenida entre la primera y la última serie, el volumen o la velocidad están altos aunque el RPE diga lo contrario.
+7. **Potencia media** (solo en ritmo, de toda la actividad; en intervalos ya no se registra): es el mejor indicador de fatiga dentro de la sesión, porque no la afecta ni la calibración de la cinta ni el retardo de la FC. Si cae de forma sostenida entre la primera y la última serie, el volumen o la velocidad están altos aunque el RPE diga lo contrario.
 8. **Enfriamiento**: la regla 11 pide 5 min y en nov-2026 venía haciendo 2-3 min. Revisar las notas y recordárselo mientras no se cumpla; con la rodilla en 0-1/10 es justo el tramo que no conviene recortar.
 9. **Alerta de cadencia en el calentamiento**: a 8 km/h la alerta de cadencia baja (160) suena seguido. Es esperado y es útil: a esa velocidad 160 ppm equivale a una zancada de 0.83 m, perfectamente alcanzable. No desactivarla; usarla para entrar al trabajo con pasos cortos y rápidos.
 
@@ -64,7 +64,7 @@ Reglas fijas desde el 3-nov-2026. En cinta el reloj estima la distancia con el a
 `t` (desde v8) guarda la hora de edición de cada campo (`nota`, `ok`, `m:fcp`, `e:<id>`…): la app combina el celular y la PC campo por campo con eso. No hay que leerlo para evaluar la semana.
 
 - **`m`** = métricas del día. Los campos que se muestran dependen del tipo de sesión, no son los mismos todos los días:
-  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `intervalos`/`ritmo` → los mismos **+ pot** (potencia media de las series) · `pecho`/`abd`/`piernas` → rdy, sue, rod, rpe (sin FC desde el 12-dic-2026: en fuerza no usa el reloj y el dato no sirve) · `descanso` → rdy, sue, rod.
+  `trote`/`fondo` → fcp, fcm, cad, dist, rdy, sue, rod, rpe · `ritmo` → los mismos **+ pot** (potencia media) · `intervalos` → fcm, dist, rdy, sue, rod, rpe (sin FC prom, cadencia ni potencia desde el 12-dic-2026) · `pecho`/`abd`/`piernas` → rdy, sue, rod, rpe (sin FC desde el 12-dic-2026: en fuerza no usa el reloj y el dato no sirve) · `descanso` → rdy, sue, rod.
   Si un día viejo trae campos que su tipo ya no muestra, se conservan: no se borran.
 - **`e`** = lo registrado ejercicio por ejercicio: `{"<id>": {n:"nombre", u:"reps"|"s", v:["12","12","10"], kg:"10"}}`. El id es el nombre del ejercicio en minúsculas y sin tildes, más su posición en el día.
 - **`nota`** = texto libre, ahora opcional: los números van en `e`, la nota es para lo que no es número.
