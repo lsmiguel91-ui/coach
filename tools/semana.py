@@ -4,6 +4,7 @@
   python3 tools/semana.py ver   plan.json 2026-11-09          -> muestra la semana (lunes dado)
   python3 tools/semana.py copiar plan.json 2026-11-09 2026-11-16 -> copia la semana del lunes origen al lunes destino
   python3 tools/semana.py validar plan.json                    -> revisa estructura de todas las sesiones
+                                                                  y la ruta de velocidad (regla 12c)
 
 Luego se editan a mano (o con Python) los campos tit/obj/dur y los "d" de cada item.
 """
@@ -13,7 +14,7 @@ TIPOS = {'trote','intervalos','ritmo','fondo','pecho','piernas','abd','descanso'
 D = lambda s: dt.date.fromisoformat(s)
 
 def cargar(f): return json.load(open(f, encoding='utf-8'))
-def guardar(f, p): json.dump(dict(sorted(p.items())), open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+def guardar(f, p): json.dump(dict(sorted(p.items())), open(f, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
 NIVEL_CLAVES = {'rpe', 'fcp', 'rod', 'series', 'reps', 'sube'}
 
@@ -53,10 +54,59 @@ def validar_nivel(k, s):
     if s.get('t') == 'intervalos' and 'fcp' in n: err.append(f'{k}: nivel.fcp en intervalos (ya no se registra FC prom)')
     return err
 
+RUTA = 'ruta_velocidad'
+NOTAS_RUTA = {'sube si cumple', 'descarga, misma velocidad', 'mantiene'}
+
+def es_fecha(k):
+    try: D(k); return True
+    except Exception: return False
+
+def sesiones(p):
+    """Solo las claves de fecha: plan.json también trae claves de nivel superior (ruta_velocidad)."""
+    return {k: s for k, s in p.items() if k != RUTA}
+
+def validar_ruta(p):
+    """Campo opcional "ruta_velocidad" (regla 12c). Devuelve (errores, avisos)."""
+    r = p.get(RUTA)
+    if r is None: return [], [f'AVISO: falta "{RUTA}" (regla 12c); el tablero usará su cálculo de respaldo']
+    if not isinstance(r, dict): return [f'{RUTA}: debe ser un objeto'], []
+    err, av = [], []
+    if not es_fecha(str(r.get('actualizada'))): err.append(f'{RUTA}.actualizada: fecha AAAA-MM-DD inválida')
+    meta, act = r.get('meta_kmh'), r.get('kmh_actual')
+    if not (es_num(meta) and 8 <= meta <= 20): err.append(f'{RUTA}.meta_kmh: número entre 8 y 20')
+    if not (es_num(act) and 6 <= act <= 20): err.append(f'{RUTA}.kmh_actual: número entre 6 y 20')
+    sem = r.get('semanas')
+    if not isinstance(sem, list) or not sem: return err + [f'{RUTA}.semanas: lista con al menos una semana'], av
+    prev_f, prev_v = None, act if es_num(act) else None
+    for i, w in enumerate(sem):
+        tag = f'{RUTA}.semanas[{i}]'
+        if not isinstance(w, dict): err.append(f'{tag}: debe ser un objeto'); continue
+        f, v, nota = w.get('lunes'), w.get('kmh'), w.get('nota')
+        if not es_fecha(str(f)): err.append(f'{tag}.lunes: fecha inválida'); f = None
+        else:
+            f = D(f)
+            if f.weekday() != 0: err.append(f'{tag}.lunes: {f} no es lunes')
+            if prev_f and f <= prev_f: err.append(f'{tag}.lunes: {f} no va después de {prev_f}')
+            elif prev_f and (f - prev_f).days != 7: av.append(f'AVISO {tag}: salta de {prev_f} a {f} (no es la semana siguiente)')
+        if not (isinstance(nota, str) and nota.strip()): err.append(f'{tag}.nota: falta el texto')
+        elif nota not in NOTAS_RUTA: av.append(f'AVISO {tag}: nota «{nota}» no es una de las estándar ({"; ".join(sorted(NOTAS_RUTA))})')
+        if not (es_num(v) and 6 <= v <= 20): err.append(f'{tag}.kmh: número entre 6 y 20'); v = None
+        elif prev_v is not None:
+            d = round(v - prev_v, 2)
+            if d > 0.3 + 1e-9: err.append(f'{tag}: salto de {d:g} km/h (máximo 0,3 por semana, regla 3)')
+            if d < 0 and nota in NOTAS_RUTA: err.append(f'{tag}: baja la velocidad sin una nota que lo explique')
+            if nota == 'sube si cumple' and d <= 0: err.append(f'{tag}: dice «sube si cumple» pero no sube')
+            if nota in ('mantiene', 'descarga, misma velocidad') and d != 0: err.append(f'{tag}: dice «{nota}» pero cambia la velocidad')
+        prev_f = f or prev_f
+        prev_v = v if v is not None else prev_v
+    if es_num(meta) and prev_v is not None and prev_v < meta - 1e-9:
+        err.append(f'{RUTA}: termina en {prev_v:g} km/h, no llega a la meta de {meta:g}')
+    return err, av
+
 def avisos(p):
     """Advertencias (no errores): el primer tip «Para subir de nivel…» y "nivel" van juntos (regla 12b)."""
     av = []
-    for k, s in sorted(p.items()):
+    for k, s in sorted(sesiones(p).items()):
         if s.get('t') == 'descanso': continue
         tip = str((s.get('tips') or [''])[0]).strip().lower().startswith('para subir de nivel')
         if tip and not s.get('nivel'): av.append(f'AVISO {k}: el primer tip dice «Para subir de nivel…» pero la sesión no tiene "nivel"')
@@ -65,7 +115,7 @@ def avisos(p):
 
 def validar(p):
     err = []
-    for k, s in p.items():
+    for k, s in sesiones(p).items():
         try: D(k)
         except Exception: err.append(f'{k}: fecha inválida')
         for c in ('t', 'ic', 'tit', 'dur', 'obj'):
@@ -96,5 +146,6 @@ if __name__ == '__main__':
         guardar(f, p); print('copiada', o, '->', d)
     elif cmd == 'validar':
         e = validar(p); a = avisos(p)
+        er, ar = validar_ruta(p); e += er; a += ar
         if a: print('\n'.join(a))
         print('OK' if not e else '\n'.join(e)); sys.exit(1 if e else 0)
