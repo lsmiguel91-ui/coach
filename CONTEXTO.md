@@ -148,7 +148,7 @@ Drive. Aquí solo lo que entra en la progresión:
 
 ## 7. Pendientes
 
-1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga.
+1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga. El intervalo de esa semana sigue la ruta nueva (regla 12c, 12-dic): 4×600 m a 12,5 km/h para consolidar (no sube velocidad); la rutina también llena `ultima_descarga` cuando toque.
 2. **Calibración de la cinta:** ya calibra antes de guardar y el total es confiable, pero el ritmo por intervalo que muestra Garmin sigue subestimando. Las series se miden por tiempo × velocidad de banda.
 3. Recordatorios vivos para él: completar los 5 min de enfriamiento y dormir 6 h o más (regla 8).
 

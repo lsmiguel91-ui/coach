@@ -3430,40 +3430,168 @@
   "actualizada": "2026-12-12",
   "meta_kmh": 14,
   "kmh_actual": 12.5,
+  "ultima_descarga": "2026-11-16",
   "semanas": [
    {
     "lunes": "2026-12-14",
-    "kmh": 12.8,
-    "nota": "sube si cumple"
+    "kmh": 12.5,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
    },
    {
     "lunes": "2026-12-21",
-    "kmh": 12.8,
+    "kmh": 12.5,
+    "series": "3×600 m",
     "nota": "descarga, misma velocidad"
    },
    {
     "lunes": "2026-12-28",
-    "kmh": 13.1,
+    "kmh": 12.7,
+    "series": "5×400 m",
     "nota": "sube si cumple"
    },
    {
     "lunes": "2027-01-04",
-    "kmh": 13.4,
-    "nota": "sube si cumple"
+    "kmh": 12.7,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
    },
    {
     "lunes": "2027-01-11",
-    "kmh": 13.7,
+    "kmh": 12.9,
+    "series": "5×400 m",
     "nota": "sube si cumple"
    },
    {
     "lunes": "2027-01-18",
-    "kmh": 13.7,
+    "kmh": 12.9,
+    "series": "4×400 m",
     "nota": "descarga, misma velocidad"
    },
    {
     "lunes": "2027-01-25",
+    "kmh": 12.9,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-02-01",
+    "kmh": 13.1,
+    "series": "5×400 m",
+    "nota": "sube si cumple"
+   },
+   {
+    "lunes": "2027-02-08",
+    "kmh": 13.1,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-02-15",
+    "kmh": 13.1,
+    "series": "3×600 m",
+    "nota": "descarga, misma velocidad"
+   },
+   {
+    "lunes": "2027-02-22",
+    "kmh": 13.3,
+    "series": "5×400 m",
+    "nota": "sube si cumple"
+   },
+   {
+    "lunes": "2027-03-01",
+    "kmh": 13.3,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-03-08",
+    "kmh": 13.3,
+    "series": "3×800 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-03-15",
+    "kmh": 13.3,
+    "series": "2×800 m",
+    "nota": "descarga, misma velocidad"
+   },
+   {
+    "lunes": "2027-03-22",
+    "kmh": 13.5,
+    "series": "5×400 m",
+    "nota": "sube si cumple"
+   },
+   {
+    "lunes": "2027-03-29",
+    "kmh": 13.5,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-04-05",
+    "kmh": 13.5,
+    "series": "3×800 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-04-12",
+    "kmh": 13.5,
+    "series": "2×800 m",
+    "nota": "descarga, misma velocidad"
+   },
+   {
+    "lunes": "2027-04-19",
+    "kmh": 13.6,
+    "series": "5×400 m",
+    "nota": "sube si cumple"
+   },
+   {
+    "lunes": "2027-04-26",
+    "kmh": 13.6,
+    "series": "4×600 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-05-03",
+    "kmh": 13.6,
+    "series": "3×800 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-05-10",
+    "kmh": 13.6,
+    "series": "2×800 m",
+    "nota": "descarga, misma velocidad"
+   },
+   {
+    "lunes": "2027-05-17",
+    "kmh": 13.8,
+    "series": "5×400 m",
+    "nota": "sube si cumple"
+   },
+   {
+    "lunes": "2027-05-24",
+    "kmh": 13.8,
+    "series": "3×800 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-05-31",
+    "kmh": 13.8,
+    "series": "3×1000 m",
+    "nota": "consolida, alarga series"
+   },
+   {
+    "lunes": "2027-06-07",
+    "kmh": 13.8,
+    "series": "2×1000 m",
+    "nota": "descarga, misma velocidad"
+   },
+   {
+    "lunes": "2027-06-14",
     "kmh": 14.0,
+    "series": "5×400 m",
     "nota": "sube si cumple"
    }
   ]

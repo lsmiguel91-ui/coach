@@ -55,7 +55,8 @@ def validar_nivel(k, s):
     return err
 
 RUTA = 'ruta_velocidad'
-NOTAS_RUTA = {'sube si cumple', 'descarga, misma velocidad', 'mantiene'}
+NOTAS_RUTA = {'sube si cumple', 'descarga, misma velocidad', 'mantiene', 'consolida, alarga series'}
+SERIES_RE = re.compile(r'^(\d+)\s*[×x]\s*(\d+)\s*m$')
 
 def es_fecha(k):
     try: D(k); return True
@@ -77,7 +78,14 @@ def validar_ruta(p):
     if not (es_num(act) and 6 <= act <= 20): err.append(f'{RUTA}.kmh_actual: número entre 6 y 20')
     sem = r.get('semanas')
     if not isinstance(sem, list) or not sem: return err + [f'{RUTA}.semanas: lista con al menos una semana'], av
-    prev_f, prev_v = None, act if es_num(act) else None
+    ud = r.get('ultima_descarga')
+    if ud is None: av.append(f'AVISO {RUTA}: falta "ultima_descarga" (regla 12c); no se puede revisar el ciclo de descarga')
+    elif not es_fecha(str(ud)): err.append(f'{RUTA}.ultima_descarga: fecha AAAA-MM-DD inválida'); ud = None
+    else:
+        ud = D(ud)
+        if ud.weekday() != 0: err.append(f'{RUTA}.ultima_descarga: {ud} no es lunes')
+    cargadas = None   # semanas cargadas desde la última descarga dentro de la ruta (antes de la primera, desconocido)
+    prev_f, prev_v, prev_d = None, act if es_num(act) else None, None
     for i, w in enumerate(sem):
         tag = f'{RUTA}.semanas[{i}]'
         if not isinstance(w, dict): err.append(f'{tag}: debe ser un objeto'); continue
@@ -88,6 +96,22 @@ def validar_ruta(p):
             if f.weekday() != 0: err.append(f'{tag}.lunes: {f} no es lunes')
             if prev_f and f <= prev_f: err.append(f'{tag}.lunes: {f} no va después de {prev_f}')
             elif prev_f and (f - prev_f).days != 7: av.append(f'AVISO {tag}: salta de {prev_f} a {f} (no es la semana siguiente)')
+        if i == 0 and f and isinstance(ud, dt.date) and ud >= f: err.append(f'{tag}: la ruta empieza el {f}, no después de la última descarga {ud}')
+        se = w.get('series')
+        m = SERIES_RE.match(str(se).strip()) if se is not None else None
+        if se is None: av.append(f'AVISO {tag}: falta "series" (p. ej. "5×400 m", regla 12c)')
+        elif not m: err.append(f'{tag}.series: «{se}» no tiene la forma "5×400 m"')
+        else:
+            dist = int(m.group(2))
+            if nota == 'consolida, alarga series' and prev_d is not None and dist <= prev_d:
+                err.append(f'{tag}: dice «consolida, alarga series» pero la serie no es más larga que la anterior ({prev_d} m)')
+            if nota != 'descarga, misma velocidad': prev_d = dist
+        if nota == 'descarga, misma velocidad':
+            if cargadas is not None and cargadas < 3: av.append(f'AVISO {tag}: descarga tras solo {cargadas} semanas cargadas (regla 10: cada 4.ª)')
+            cargadas = 0
+        elif cargadas is not None:
+            cargadas += 1
+            if cargadas > 3: av.append(f'AVISO {tag}: {cargadas} semanas cargadas seguidas sin descarga (regla 10)')
         if not (isinstance(nota, str) and nota.strip()): err.append(f'{tag}.nota: falta el texto')
         elif nota not in NOTAS_RUTA: av.append(f'AVISO {tag}: nota «{nota}» no es una de las estándar ({"; ".join(sorted(NOTAS_RUTA))})')
         if not (es_num(v) and 6 <= v <= 20): err.append(f'{tag}.kmh: número entre 6 y 20'); v = None
@@ -96,7 +120,7 @@ def validar_ruta(p):
             if d > 0.3 + 1e-9: err.append(f'{tag}: salto de {d:g} km/h (máximo 0,3 por semana, regla 3)')
             if d < 0 and nota in NOTAS_RUTA: err.append(f'{tag}: baja la velocidad sin una nota que lo explique')
             if nota == 'sube si cumple' and d <= 0: err.append(f'{tag}: dice «sube si cumple» pero no sube')
-            if nota in ('mantiene', 'descarga, misma velocidad') and d != 0: err.append(f'{tag}: dice «{nota}» pero cambia la velocidad')
+            if nota in ('mantiene', 'descarga, misma velocidad', 'consolida, alarga series') and d != 0: err.append(f'{tag}: dice «{nota}» pero cambia la velocidad')
         prev_f = f or prev_f
         prev_v = v if v is not None else prev_v
     if es_num(meta) and prev_v is not None and prev_v < meta - 1e-9:
