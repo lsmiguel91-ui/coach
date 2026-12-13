@@ -123,6 +123,10 @@ def validar_ruta(p):
             if nota in ('mantiene', 'descarga, misma velocidad', 'consolida, alarga series') and d != 0: err.append(f'{tag}: dice «{nota}» pero cambia la velocidad')
         prev_f = f or prev_f
         prev_v = v if v is not None else prev_v
+    fp = r.get('fecha_prueba')
+    if fp is not None:
+        if not re.match(r'^\d{4}-\d{2}$', str(fp)): err.append(f'{RUTA}.fecha_prueba: debe ser AAAA-MM')
+        elif prev_f and prev_f >= D(f'{fp}-01'): av.append(f'AVISO {RUTA}: llega a la meta el {prev_f}, no antes del mes de la prueba ({fp})')
     if es_num(meta) and prev_v is not None and prev_v < meta - 1e-9:
         err.append(f'{RUTA}: termina en {prev_v:g} km/h, no llega a la meta de {meta:g}')
     return err, av

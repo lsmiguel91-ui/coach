@@ -86,6 +86,7 @@ desde el 3-nov. Cardio no se usa.
 
 ## 4. Decisiones tomadas (no revertir)
 
+0. **Prueba física objetivo: junio 2027** (decisión del 12-dic-2026; fecha meta de la ruta de velocidad, regla 12c).
 1. **El examen 2026 no se rinde.** Entrena con intensidad moderada-alta, sin fecha límite,
    solo de madrugada (horario exacto en el archivo privado).
 2. **Estructura semanal fija:** lunes trote · martes intervalos · miércoles pecho + abdomen
@@ -148,7 +149,7 @@ Drive. Aquí solo lo que entra en la progresión:
 
 ## 7. Pendientes
 
-1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga. El intervalo de esa semana sigue la ruta nueva (regla 12c, 12-dic): 4×600 m a 12,5 km/h para consolidar (no sube velocidad); la rutina también llena `ultima_descarga` cuando toque.
+1. **Domingo 13-dic, 18:40:** primera corrida de la rutina con la regla 12b (tip «Para subir de nivel» + campo `nivel`). El parte semanal de la oficina (19:30) revisa que la semana 14–20 dic los traiga. **Intervalos del 15-dic: 5×400 m a 12,7 km/h** (regla 12c: el 8-dic completó las 5 series a 12,5 con RPE 6,5 y rodilla 1), con tip «Para subir de nivel» y `nivel` coherentes (la semana del 21-dic es descarga: 4×400 m a 12,7; si el 15-dic cumple, el 28-dic pasa a 12,9). Si hay un registro posterior que lo contradiga, manda el dato. Ritmo del 17-dic según la regla 4 (el 10-dic: 2×1 km a 12,2 con RPE 7 → 12,4); cuando el ritmo llegue a la velocidad de las series, alargar el bloque en vez de subir. La rutina llena `ultima_descarga` cuando toque.
 2. **Calibración de la cinta:** ya calibra antes de guardar y el total es confiable, pero el ritmo por intervalo que muestra Garmin sigue subestimando. Las series se miden por tiempo × velocidad de banda.
 3. Recordatorios vivos para él: completar los 5 min de enfriamiento y dormir 6 h o más (regla 8).
 
