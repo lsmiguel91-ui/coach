@@ -47,6 +47,17 @@ body.leyendo #dia input,body.leyendo #dia textarea,body.leyendo #dia button{poin
 .day .ok{position:absolute;top:2px;right:4px;font-size:9px;color:#4E9A73;font-weight:800;}
 .day.today .ok{color:#fff;}
 .day.empty{cursor:default;}
+ .day.dt{box-shadow:inset 0 0 0 2px #E0A93B;}
+ .day .tst{position:absolute;top:2px;left:3px;font-size:7px;font-weight:800;color:#8A5A12;}
+ .day.today .tst{color:#FBE3B0;}
+ .day .no{position:absolute;top:2px;right:4px;font-size:10px;color:#9AA6B1;font-weight:800;}
+ .day.today .no{color:#fff;}
+ .test-b{font-size:12px;font-weight:700;background:#FBF3E4 !important;border-left:3px solid #E0A93B;border-radius:0 8px 8px 0;padding:7px 10px;margin-bottom:10px;color:#8A5A12;}
+ .nohice{margin-top:8px;font-size:12px;color:#5D6B78;}
+ .nohice .q{font-weight:700;margin-bottom:5px;}
+ .nohice button{margin:0 6px 6px 0;background:#E2EBF2 !important;color:#2B3742;border:none;font:600 12px 'Inter',sans-serif;padding:7px 11px;border-radius:8px;cursor:pointer;}
+ .nohice .st{background:#EEF3F7 !important;border-radius:8px;padding:7px 9px;color:#5D6B78;}
+ .lnkno{background:none !important;border:none;color:#5F829B;font:600 12px 'Inter',sans-serif;padding:6px 0;cursor:pointer;text-decoration:underline;}
 .legend{font-size:11px;color:#7B8894;margin-top:8px;line-height:1.6;}
 .next{background:#E2EBF2 !important;border-radius:14px;padding:12px 14px;margin-bottom:12px;}
 .next .l{font-size:10px;font-weight:800;letter-spacing:.1em;color:#5F829B;}
@@ -169,8 +180,8 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
 <script>
 // La URL del Apps Script NO va en el código: el repositorio es público y ese endpoint
 // no tiene autenticación. Se pide una vez por dispositivo y queda en localStorage.
-const APP_VERSION='v15'; // igual que VERSION en sw.js (interno, para el caché)
-const APP_FECHA='12-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
+const APP_VERSION='2026-12-19'; // igual que VERSION en sw.js (interno, para el caché)
+const APP_FECHA='19-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='coach_gas_url';
 let SCRIPT_URL=(()=>{try{return localStorage.getItem(SK_URL)||'';}catch(e){return '';}})();
 const URL_VALIDA=u=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test((u||'').trim());
@@ -260,14 +271,14 @@ function marcarPend(v){pend=v;try{v?localStorage.setItem(LS_PEND,'1'):localStora
 const hora=d=>(d||new Date()).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
 function ultimaOK(){try{const s=localStorage.getItem(LS_ULT);if(!s)return '';const d=new Date(s);
   return iso(d)===hoy()?hora(d):d.getDate()+'/'+(d.getMonth()+1)+' '+hora(d);}catch(e){return '';}}
-const conDatos=d=>!!d&&(!!d.nota||!!d.ok||Object.values(d.m||{}).some(v=>v)||Object.keys(d.e||{}).length>0);
+const conDatos=d=>!!d&&(!!d.nota||!!d.ok||!!d.no||Object.values(d.m||{}).some(v=>v)||Object.keys(d.e||{}).length>0);
 const canon=x=>Array.isArray(x)?'['+x.map(canon).join(',')+']':(x&&typeof x==='object')?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join(',')+'}':JSON.stringify(x===undefined?null:x);
-function camposDia(d){const s=new Set(['nota','ok']);Object.keys(d.m||{}).forEach(x=>s.add('m:'+x));Object.keys(d.e||{}).forEach(x=>s.add('e:'+x));Object.keys(d.t||{}).forEach(x=>s.add(x));return s;}
-const leerCampo=(d,c)=>c==='nota'?(d.nota||''):c==='ok'?!!d.ok:c.startsWith('m:')?((d.m||{})[c.slice(2)]||''):(d.e||{})[c.slice(2)];
+function camposDia(d){const s=new Set(['nota','ok','no']);Object.keys(d.m||{}).forEach(x=>s.add('m:'+x));Object.keys(d.e||{}).forEach(x=>s.add('e:'+x));Object.keys(d.t||{}).forEach(x=>s.add(x));return s;}
+const leerCampo=(d,c)=>c==='nota'?(d.nota||''):c==='ok'?!!d.ok:c==='no'?(d.no||''):c.startsWith('m:')?((d.m||{})[c.slice(2)]||''):(d.e||{})[c.slice(2)];
 const lleno=v=>!!v&&(typeof v!=='object'||(v.v||[]).some(x=>x)||!!v.kg);
-function ponerCampo(d,c,v){if(c==='nota')d.nota=v||'';else if(c==='ok')d.ok=!!v;else if(c.startsWith('m:'))d.m[c.slice(2)]=v||'';else if(v)d.e[c.slice(2)]=v;}
+function ponerCampo(d,c,v){if(c==='nota')d.nota=v||'';else if(c==='ok')d.ok=!!v;else if(c==='no')d.no=v||'';else if(c.startsWith('m:'))d.m[c.slice(2)]=v||'';else if(v)d.e[c.slice(2)]=v;}
 function mezclarDia(a,b){ // a = este equipo, b = Drive
-  const out={nota:'',m:{},e:{},ok:false,f:'',t:{}};
+  const out={nota:'',m:{},e:{},ok:false,no:'',f:'',t:{}};
   new Set([...camposDia(a),...camposDia(b)]).forEach(c=>{
     const ta=(a.t||{})[c]||'',tb=(b.t||{})[c]||'',va=leerCampo(a,c),vb=leerCampo(b,c);let deA;
     if(ta||tb)deA=ta>tb;
@@ -347,8 +358,16 @@ function cambio(el){
 // Sube lo escrito; también se llama al salir de la app para no esperar el temporizador.
 async function subirYa(){clearTimeout(timer);timer=null;const ok=await guardarDrive();
   const st=document.getElementById('nst');if(st)st.textContent=ok?'✓ Drive':'⚠ Solo en este equipo';pintarCal();}
-async function completar(){const d=dia(selDia);d.t=d.t||{};d.ok=!d.ok;const ahora=new Date().toISOString();d.t.ok=ahora;d.f=ahora;edSeq++;
+async function completar(){const d=dia(selDia);d.t=d.t||{};d.ok=!d.ok;const ahora=new Date().toISOString();d.t.ok=ahora;d.f=ahora;if(d.ok&&d.no){d.no='';d.t.no=ahora;}edSeq++;
   guardarLocal();marcarPend(true);render();if(d.ok)avisoNivel(selDia);await guardarDrive();}
+// «No la pude hacer» con su motivo (pedido de Luis Miguel, 19-dic-2026). Motivo vacío = deshacer.
+let nhAbierto=false;
+const MOTIVOS=['Trabajo','Salud o malestar','Cansancio','Otro'];
+function nhAbrir(){nhAbierto=!nhAbierto;abrir(selDia,true);}
+async function noHice(m){const d=dia(selDia);d.t=d.t||{};const ahora=new Date().toISOString();d.no=m||'';d.t.no=ahora;if(m&&d.ok){d.ok=false;d.t.ok=ahora;}d.f=ahora;nhAbierto=false;edSeq++;
+  guardarLocal();marcarPend(true);render();await guardarDrive();}
+// Día de TEST: la sesión trae un ejercicio de test (AMRAP de push-ups, abdominales militares 1'30").
+const esTest=p=>!!p&&(p.bloques||[]).some(b=>(b.items||[]).some(x=>{const c=capDe(x);return !!(c&&c.test);}));
 // Si la app quedó abierta de un día para otro, vuelve al día de hoy (sin interrumpir lo que se escribe).
 let diaHoy='';
 function revisarDia(){const H=hoy();if(!diaHoy||H===diaHoy||editando())return;diaHoy=H;
@@ -370,20 +389,21 @@ function pintarCal(){
   for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d));const p=PLAN[k],dd=(datos.dias||{})[k],hs=HIST[k];
     let ic=p?p.ic:(hs?tipoHist(hs[0].id):'');let ok=(dd&&dd.ok)||(hs&&hs.some(x=>x.ok));
     if(!ic&&dd&&(dd.nota||dd.ok))ic='📝';
-    let cls='day';if(lunesDe(k)===wk)cls+=' wk';if(k===H)cls+=' today';if(k===selDia)cls+=' sel';
-    h+=`<div class="${cls}" onclick="abrir('${k}')"><span>${d}</span><span class="ic">${ic}</span>${ok?'<span class="ok">✓</span>':''}</div>`;}
+    let cls='day';if(lunesDe(k)===wk)cls+=' wk';if(k===H)cls+=' today';if(k===selDia)cls+=' sel';if(esTest(p))cls+=' dt';
+    const no=!ok&&dd&&dd.no;
+    h+=`<div class="${cls}" onclick="abrir('${k}')"><span>${d}</span><span class="ic">${ic}</span>${ok?'<span class="ok">✓</span>':no?'<span class="no">–</span>':''}${esTest(p)?'<span class="tst">TEST</span>':''}</div>`;}
   document.getElementById('cal').innerHTML=h;
 }
 function mes(n){vMes=new Date(vMes.getFullYear(),vMes.getMonth()+n,1);pintarCal();}
 
 function pintarNext(){
   const H=hoy();let k=H,lab='HOY';
-  if(!PLAN[k]||(datos.dias[k]&&datos.dias[k].ok)||PLAN[k].t==='descanso'){
+  if(!PLAN[k]||(datos.dias[k]&&(datos.dias[k].ok||datos.dias[k].no))||PLAN[k].t==='descanso'){
     k=null;for(let i=1;i<14;i++){const c=addD(H,i);if(PLAN[c]&&PLAN[c].t!=='descanso'){k=c;lab=i===1?'MAÑANA':'PRÓXIMA';break;}}}
   const el=document.getElementById('next');
   if(!k){el.innerHTML='<div class="l">SIN SESIONES CARGADAS</div><div class="m">Pídeme la siguiente semana del plan.</div>';return;}
   const p=PLAN[k];
-  el.innerHTML=`<div class="l">${lab} · ${fLarga(k).toUpperCase()}</div><div class="tt">${p.ic} ${p.tit}</div><div class="m">${p.obj}</div><button class="btn" onclick="abrir('${k}')">Abrir sesión →</button>`;
+  el.innerHTML=`<div class="l">${lab} · ${fLarga(k).toUpperCase()}</div><div class="tt">${p.ic} ${p.tit}</div>${esTest(p)?'<div class="test-b">🎯 DÍA DE TEST: no lo pierdas, no se recupera otro día</div>':''}<div class="m">${p.obj}</div><button class="btn" onclick="abrir('${k}')">Abrir sesión →</button>`;
 }
 
 // ---------- día ----------
@@ -488,6 +508,7 @@ function abrir(k,noScroll){
   const p=PLAN[k],d=(datos.dias||{})[k]||{nota:'',m:{},e:{},ok:false},hs=HIST[k]||[];
   let h='<div class="card">';
   h+=`<div class="sess-h"><div><div class="d">${fLarga(k)} · Semana ${rangoSem(k)}${p&&p.hora?' · '+p.hora:''}</div><div class="tt">${p?p.ic+' '+p.tit:'Sin sesión planificada'}</div></div><div class="du">${p?p.dur:''}</div></div>`;
+  if(esTest(p))h+='<div class="test-b">🎯 Día de TEST: si no lo haces, se repite el miércoles siguiente en fresco (no se recupera otro día).</div>';
   if(p&&p.obj)h+=`<div class="obj">🎯 ${p.obj}</div>`;
   if(p&&RELOJ[p.t])h+=`<div class="reloj">⌚ <b>Reloj:</b> ${RELOJ[p.t]}</div>`;
   if(hs.length){h+='<div class="hist"><b>Registro de versiones anteriores</b><br>'+hs.map(x=>`${tipoHist(x.id)} <b>${nombreId(x.id)}</b> (sem ${rangoDeSem(x.w)})${x.ok?' ✓':''}: ${esc(x.txt)}`).join('<br><br>')+'</div>';}
@@ -506,6 +527,10 @@ function abrir(k,noScroll){
     (p.tips||[]).forEach(t=>h+=`<div class="tip">💡 ${t}</div>`);
     if(['trote','intervalos','ritmo','fondo'].includes(p.t))h+='<div class="warn">🛡️ Rodilla: dolor ≥3/10 antes o durante → paras. Si al día siguiente duele en gradas, la próxima carrera pasa a bici o caminata.</div>';
     if(p.t!=='descanso')h+=`<button class="btn ${d.ok?'done':''}" onclick="completar()">${d.ok?'✓ Sesión completada':'Marcar sesión completa ✓'}</button>`;
+    if(p.t!=='descanso'&&!d.ok){
+      if(d.no)h+=`<div class="nohice"><div class="st">✗ No hecha: <b>${esc(d.no)}</b> <button class="lnkno" onclick="noHice('')">deshacer</button></div></div>`;
+      else if(!nhAbierto)h+='<div><button class="lnkno" onclick="nhAbrir()">No la pude hacer</button></div>';
+      else h+='<div class="nohice"><div class="q">¿Por qué no la hiciste?</div>'+(esTest(p)?'<div class="test-b">El test se repite el miércoles siguiente, en fresco.</div>':'')+MOTIVOS.map(m=>`<button onclick="noHice('${m}')">${m}</button>`).join('')+'<button onclick="nhAbrir()">Cancelar</button><div>Si quieres, escribe el detalle en las notas.</div></div>';}
     h+='<div id="nv-dia"></div>';
     // Acceso al diario de 10 segundos (app Diario): hoy, con la sesión hecha, en descanso o de noche.
     if(k===hoy()&&(d.ok||p.t==='descanso'||new Date().getHours()>=19))h+='<a class="lnk-diario" href="https://lsmiguel91-ui.github.io/desarrollo/?registro" target="_blank" rel="noopener">¿Cómo estuvo tu día? →</a>';
