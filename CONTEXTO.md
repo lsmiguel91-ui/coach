@@ -39,7 +39,8 @@ privado), **domingos 18:40 hora local**, que corre dentro de la sesión permanen
 lateral; ahí aparece cada reporte). Se queda en la nube aunque lo principal sea la PC (decisión del
 19-dic-2026: a esa hora la PC suele estar apagada). Lee Drive, evalúa la semana con las reglas de CLAUDE.md, escribe la semana siguiente,
 valida y **la publica directo en main** (aprobado por él el 23-nov: ya no se espera "aprobado").
-Genera el PDF y lo sube a «Reportes coach semanales». Si la semana siguiente ya está cargada, no
+El PDF sale **solo el primer domingo de cada mes** y resume el mes (decisión del 19-dic-2026: no llenar
+Drive); los demás domingos el reporte es el resumen en el chat «Coach (nube)». Se sube a «Reportes coach semanales». Si la semana siguiente ya está cargada, no
 la toca y solo hace el reporte. Si él quiere cambiar algo, lo pide en la sesión y se corrige.
 
 La rutina anterior, "Coach semanal: reporte + propuesta" (15-nov, 18:55, dejaba la semana en una
