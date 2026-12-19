@@ -22,7 +22,7 @@ este repositorio; no hay ninguna otra.
 | Datos privados | Google Drive, carpeta «Entrenamiento», `coach_privado_AAAA-MM-DD.md` (el más reciente) |
 | Reportes PDF | Google Drive, carpeta «Entrenamiento» → "Reportes coach semanales" (id en el archivo privado) |
 | Respaldos | El historial de git de `main` (desde 18-nov-2026 no se crean tags: desde la nube no se pueden subir y él no hace nada en git). Antes: OneDrive `_versiones/COACH/` (archivo histórico, no se edita) |
-| Dónde se trabaja | Sesión de Claude Code en la nube (ver `CLAUDE.md`, "Dónde se trabaja") |
+| Dónde se trabaja | En la PC; la rutina del domingo corre en la nube, en la sesión «Coach (nube)» (ver `CLAUDE.md`, "Dónde se trabaja") |
 
 Archivos del repo: `index.html` (la app completa), `plan.json` (el plan, se descarga al abrir),
 `sw.js` (service worker), `CLAUDE.md` (reglas), `CONTEXTO.md` (este archivo),
@@ -35,8 +35,9 @@ dentro de la app y queda en `localStorage`.
 ## 2. Tarea programada
 
 Desde el 23-nov-2026: **"Coach semanal automático: reporte + semana nueva"** (id en el archivo
-privado), **domingos 18:40 hora local**, que corre dentro de la sesión permanente de Coach en la
-nube. Lee Drive, evalúa la semana con las reglas de CLAUDE.md, escribe la semana siguiente,
+privado), **domingos 18:40 hora local**, que corre dentro de la sesión permanente «Coach (nube)» (barra
+lateral; ahí aparece cada reporte). Se queda en la nube aunque lo principal sea la PC (decisión del
+19-dic-2026: a esa hora la PC suele estar apagada). Lee Drive, evalúa la semana con las reglas de CLAUDE.md, escribe la semana siguiente,
 valida y **la publica directo en main** (aprobado por él el 23-nov: ya no se espera "aprobado").
 Genera el PDF y lo sube a «Reportes coach semanales». Si la semana siguiente ya está cargada, no
 la toca y solo hace el reporte. Si él quiere cambiar algo, lo pide en la sesión y se corrige.

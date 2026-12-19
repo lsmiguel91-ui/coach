@@ -117,7 +117,8 @@ Commits con la línea: Co-Authored-By: Claude <noreply@anthropic.com>
 ## Dónde se trabaja (corregido 12-dic-2026: principal en la PC, la nube es respaldo)
 - **Principal = la PC del usuario, dentro de OFICINA PERSONAL** (carpeta `OneDrive\Oficina personal`, agentes `coach` y `sistemas`). El clon de este repo está en `C:\PERSONAL\apps\coach`, fuera de OneDrive.
 - **Nube = respaldo:** una sesión de Claude Code en la nube (claude.ai/code o la app Claude del celular) solo cuando la PC está apagada o para algo puntual. Lo que haga queda en `main` y la PC lo trae al volver.
-- **Una sola sesión a la vez.** No trabajar Coach en la PC y en la nube al mismo tiempo.
+- **Excepción fija: la rutina del domingo corre en la nube** (decisión de Luis Miguel, 19-dic-2026: a esa hora la PC suele estar apagada). La tarea programada «Coach semanal automático» escribe en la sesión **«Coach (nube)»** de la barra lateral; el reporte y el resumen de cada domingo aparecen ahí. No moverla a la PC ni a una sesión nueva. Todo lo demás de Coach se trabaja en la PC.
+- **Una sola sesión a la vez.** No trabajar Coach en la PC y en la nube al mismo tiempo (el domingo a la hora de la rutina, dejar la PC sin tocar Coach).
 - **Al empezar:** `git pull` de `main`. **Al terminar:** todo cambio verificado queda subido a `main`; nunca dejar trabajo solo en la VM, porque se borra.
 - **Respaldo de cada versión de la app:** el propio historial de git en `main`; no se crean tags ni se le pide nada a él en git (desde la nube los tags no se pueden subir). Los respaldos viejos de OneDrive `_versiones/COACH/` quedan como archivo histórico.
 - **Prueba antes de publicar un cambio de index.html:** servir el repo en local (`python3 -m http.server`) y abrirlo con Playwright/Chromium (instalar con pip o npm si falta), a 1280 px y 375 px.
