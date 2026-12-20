@@ -4281,9 +4281,10 @@
  "2026-12-24": {
   "t": "ritmo",
   "ic": "⏱️",
-  "tit": "Ritmo 2×800 m @12.4 (descarga)",
-  "dur": "36 min",
-  "obj": "2 bloques de 800 m a 12.4 km/h · descanso 2:30 trotando a 6 · 1.5% · RPE esperado 6-7",
+  "tit": "Contrarreloj 3.219 m (TEST)",
+  "dur": "40 min",
+  "hora": "Madrugada",
+  "obj": "3.219 m en cinta al 1 % lo más rápido que puedas · arranca a 12.4 km/h y sube 0.2 por km si vas con aire · último km a lo que dé · esfuerzo máximo 9",
   "bloques": [
    {
     "f": "Antes",
@@ -4311,29 +4312,30 @@
     "items": [
      {
       "n": "Calentamiento",
-      "d": "8 min · 7→8 km/h · 0%",
-      "c": "Trote muy suave, respiración por la nariz. Sube de 7 a 8 km/h en los últimos 3 minutos."
+      "d": "10 min · 9.5 km/h · 0%",
+      "c": "Trote cómodo, respiración tranquila. Pasos cortos y rápidos."
      },
      {
-      "n": "Drills de técnica",
-      "d": "A-skip 2×20 m · B-skip 2×20 m",
-      "c": "A-skip: rodilla arriba a 90°, brazo contrario, apoyo en la punta bajo la cadera. B-skip: igual, pero extiende la pierna adelante y \"rasca\" el piso hacia atrás. Tronco erguido.",
-      "yt": "A skip B skip tecnica de carrera"
+      "n": "Aceleraciones",
+      "d": "2 × 30 s a 12.4 km/h · 1 min suave entre ellas",
+      "c": "Solo para despertar las piernas a la velocidad de arranque; no es esfuerzo."
      }
     ]
    },
    {
-    "f": "Principal",
+    "f": "Test",
     "items": [
      {
-      "n": "Bloque 1",
-      "d": "800 m @ 12.4 km/h · 1.5% → 2:30 a 6 km/h",
-      "c": "Misma velocidad que el jueves pasado, bloques más cortos por la descarga. Cada bloque dura 3:52. Ritmo firme pero controlado: debes poder decir 2-3 palabras."
-     },
-     {
-      "n": "Bloque 2",
-      "d": "800 m @ 12.4 km/h · 1.5% → 2:30 a 6 km/h",
-      "k": 1
+      "n": "Contrarreloj 3.219 m",
+      "d": "3.219 m · 1% · arranque 12.4 km/h · aprobar 14:11 · meta 13:46",
+      "c": "Solo si la rodilla está en 2 o menos al empezar; si en carrera llega a 3, para y se repite el jueves siguiente. Km 1 a 12.4; si vas con aire, km 2 a 12.6 y km 3 a 12.8; los últimos 219 m a lo que dé, sin pasar el esfuerzo 9. Anota el tiempo total en mm:ss al terminar (el de la cinta).",
+      "k": 1,
+      "cap": {
+       "u": "s",
+       "ns": 1,
+       "test": true,
+       "ph": "14:11"
+      }
      }
     ]
    },
@@ -4343,17 +4345,17 @@
      {
       "n": "Enfriamiento anti-mareo",
       "d": "5 min · 6 km/h · 0%",
-      "c": "Los 5 minutos completos a 6 km/h, no 3. Obligatorio antes de bajarte de la trotadora: evita el mareo y cuida la rodilla."
+      "c": "Los 5 minutos completos, más que nunca después de un test. Obligatorio antes de bajarte de la trotadora."
      }
     ]
    }
   ],
   "tips": [
-   "Hoy no toca subir de nivel: Semana de descarga (cada 4.ª semana): menos volumen de carrera y mismas velocidades, para que el cuerpo asimile lo ganado. El 17-dic los 2 bloques salieron con esfuerzo 7: el 31-dic el ritmo pasa a 12.6 km/h.",
-   "Inicia el reloj al empezar el calentamiento, no en el bloque 1 (el jueves pasado faltaron 8 min en la distancia).",
-   "Anota la potencia media de toda la actividad."
-  ],
-  "hora": "Madrugada"
+   "Hoy es medición, no sube de nivel: es tu primera contrarreloj en la distancia de la prueba (adelantada a esta semana de descarga para tener tu línea base). La próxima es el jueves 21-ene.",
+   "No es para reventarte: corre parejo y deja el esfuerzo fuerte para el último km.",
+   "Registra el tiempo, FC promedio, FC máxima, cadencia, distancia de la cinta, potencia y rodilla, como en un ritmo.",
+   "Inicia el reloj al empezar el calentamiento."
+  ]
  },
  "2026-12-25": {
   "t": "piernas",
