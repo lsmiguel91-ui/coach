@@ -25,7 +25,13 @@ body{font-family:'Inter','Segoe UI',Arial,sans-serif;background:#F2F5F8 !importa
 .sync{font-size:11px;color:#7B8894;display:flex;align-items:center;gap:6px;cursor:pointer;}
 .dot{width:7px;height:7px;border-radius:50%;background:#B9C4CE;}
 .dot.ok{background:#4E9A73;} .dot.busy{background:#E0A93B;} .dot.err{background:#C9473D;}
-body.leyendo #dia input,body.leyendo #dia textarea,body.leyendo #dia button{pointer-events:none;opacity:.55;}
+body.leyendo #dia input,body.leyendo #dia textarea,body.leyendo #dia button,body.leyendo #rodm button{pointer-events:none;opacity:.55;}
+.rodm{background:#FBF3E4 !important;border-left:3px solid #E0A93B;border-radius:0 14px 14px 0;padding:11px 13px;margin-bottom:12px;}
+.rodm .q{font-weight:700;font-size:14px;color:#2B3742;}
+.rodm .m{font-size:12px;color:#7B8894;margin:2px 0 8px;}
+.rodm .esc{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;}
+.rodm .esc button{background:#FFFFFF !important;color:#2B3742;border:1px solid #D9E2EA;border-radius:8px;font:700 14px 'Inter',sans-serif;padding:9px 0;cursor:pointer;min-width:0;}
+.rodm .lb{display:flex;justify-content:space-between;font-size:10px;color:#7B8894;margin-top:4px;}
 .aviso{display:none;background:#FCEDEB;color:#7A2A22;border:1px solid #F0C9C3;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0 0 12px;cursor:pointer;}
 .nav{display:flex;gap:6px;margin:10px 0 12px;background:#E2EBF2 !important;padding:4px;border-radius:12px;}
 .nav button{flex:1;border:none;background:transparent !important;padding:9px 4px;border-radius:9px;font:600 13px 'Inter',sans-serif;color:#5D6B78;cursor:pointer;}
@@ -149,6 +155,7 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
       <div class="grid" id="cal"></div>
       <div class="legend">🏃 trote · ⚡ intervalos · ⏱️ ritmo · 💪 pecho · 🦵 piernas · 🔥 abdomen · 😴 descanso · <b style="color:#4E9A73">✓</b> completado · 📝 nota guardada</div>
     </div>
+    <div id="rodm"></div>
     <div class="next" id="next"></div>
     <div id="dia"></div>
   </div>
@@ -182,7 +189,7 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
 <script>
 // La URL del Apps Script NO va en el código: el repositorio es público y ese endpoint
 // no tiene autenticación. Se pide una vez por dispositivo y queda en localStorage.
-const APP_VERSION='2026-12-21'; // igual que VERSION en sw.js (interno, para el caché)
+const APP_VERSION='2026-12-21b'; // igual que VERSION en sw.js (interno, para el caché)
 const APP_FECHA='21-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='coach_gas_url';
 let SCRIPT_URL=(()=>{try{return localStorage.getItem(SK_URL)||'';}catch(e){return '';}})();
@@ -408,6 +415,26 @@ function pintarNext(){
   el.innerHTML=`<div class="l">${lab} · ${fLarga(k).toUpperCase()}</div><div class="tt">${p.ic} ${p.tit}</div>${esTest(p)?'<div class="test-b">🎯 DÍA DE TEST: no lo pierdas, no se recupera otro día</div>':''}<div class="m">${p.obj}</div><button class="btn" onclick="abrir('${k}')">Abrir sesión →</button>`;
 }
 
+// ---------- rodilla al día siguiente de correr (regla 7) ----------
+// La mañana siguiente a una sesión de carrera la app pide solo la rodilla, con un toque,
+// aunque ese día no haya sesión o no la registre. Se guarda en m.rod del día de hoy,
+// que es donde la regla 7 y el nivel ganado buscan "cómo amanece al día siguiente".
+function corrioAyer(){const ay=addD(hoy(),-1),p=PLAN[ay],d=(datos.dias||{})[ay]||{};
+  if(d.no)return false;
+  return !!(p&&CORRER.includes(p.t))||!!String((d.m||{}).dist||'').trim();}
+function pintarRodManana(){const el=document.getElementById('rodm');if(!el)return;
+  const H=hoy(),r=String((((datos.dias||{})[H]||{}).m||{}).rod||'').trim();
+  if(!corrioAyer()||r){el.innerHTML='';return;}
+  let b='';for(let i=0;i<=10;i++)b+=`<button onclick="rodManana(${i})">${i}</button>`;
+  el.innerHTML=`<div class="rodm"><div class="q">🦵 ¿Cómo amaneció la rodilla?</div><div class="m">Ayer corriste. Al levantarte o al bajar una grada, de 0 a 10.</div><div class="esc">${b}</div><div class="lb"><span>0 sin dolor</span><span>10 máximo</span></div></div>`;}
+async function rodManana(v){const H=hoy(),d=dia(H);d.t=d.t||{};const ahora=new Date().toISOString();
+  d.m.rod=String(v);d.t['m:rod']=ahora;d.f=ahora;edSeq++;guardarLocal();marcarPend(true);render();
+  const ay=addD(H,-1),N=PLAN[ay]&&PLAN[ay].nivel,rn=N&&numV(N.rod)!=null?evalNivel(ay):null;
+  if(v>=3)toast('Rodilla en '+v+': hoy no corres. Bici o caminata inclinada hasta estar en 2 o menos (regla 7).');
+  else if(rn&&rn.c!=='falta')toast(rn.t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));
+  else toast('✓ Rodilla anotada: '+v+'/10');
+  await guardarDrive();}
+
 // ---------- día ----------
 const RELOJ={
  trote:'Actividad <b>Cinta</b> · Alertas: <b>FC alta 150 ACTIVADA</b> (día suave) · <b>Cadencia baja 160 ACTIVADA</b>, cadencia alta desactivada. Al terminar: Calibrar y guardar con los km de la trotadora.',
@@ -518,8 +545,8 @@ function abrir(k,noScroll){
   if(p&&p.t!=='descanso'||d.nota){
     h+=`<div class="notas-ph" id="notas-ph"></div><div class="notas" id="notas"><div class="l"><span>📝 NOTAS</span><span class="st" id="nst"></span></div><textarea id="nota" oninput="cambio(this)" onfocus="fijarNotas(true)" onblur="fijarNotas(false)" placeholder="Cómo te sentiste, series, rodilla, lo que quieras anotar…">${esc(d.nota)}</textarea></div>`;}
   // En descanso solo van sus casillas (Readiness, sueño, rodilla): la rodilla se registra todos los días (regla 7).
-  if(p||d.nota){
-    const tipoDia=p?p.t:'trote';
+  if(p||d.nota||conDatos(d)){
+    const tipoDia=p?p.t:d.nota?'trote':'descanso';
     h+='<div class="gl">⌚ '+(CORRER.includes(tipoDia)?'DATOS GARMIN':tipoDia==='descanso'?'DATOS DEL DÍA':'DATOS DE LA SESIÓN')+'</div><div class="gg">'+camposDe(tipoDia).map(([id,l,u])=>`<label><span>${l}</span><input id="g-${id}" inputmode="decimal" placeholder="${u}" value="${esc((d.m||{})[id])}" oninput="cambio(this)"></label>`).join('')+'</div>';
   }
   h+='<div id="nv-ayer"></div>';
@@ -536,7 +563,7 @@ function abrir(k,noScroll){
     h+='<div id="nv-dia"></div>';
     // Acceso al diario de 10 segundos (app Diario): hoy, con la sesión hecha, en descanso o de noche.
     if(k===hoy()&&(d.ok||p.t==='descanso'||new Date().getHours()>=19))h+='<a class="lnk-diario" href="https://lsmiguel91-ui.github.io/desarrollo/?registro" target="_blank" rel="noopener">¿Cómo estuvo tu día? →</a>';
-  } else if(!hs.length) h+='<div class="muted">No hay plan ni registro para este día.</div>';
+  } else if(!hs.length&&!conDatos(d)) h+='<div class="muted">No hay plan ni registro para este día.</div>';
   h+='</div>';
   document.getElementById('dia').innerHTML=h;pintarNivel();
   if(!noScroll)document.getElementById('dia').scrollIntoView({behavior:'smooth',block:'start'});
@@ -677,7 +704,7 @@ function nav(v,b){document.querySelectorAll('.nav button').forEach(x=>x.classLis
   if(v==='progreso')pintarProgreso();if(v==='reporte')pintarRep();window.scrollTo({top:0});}
 function render(fromSync){
   try{
-    pintarCal();pintarNext();
+    pintarCal();pintarRodManana();pintarNext();
     if(selDia){if(fromSync&&editando())refrescarCampos();else abrir(selDia,true);}
     document.getElementById('sub').textContent='Semana '+rangoSem(hoy())+' · '+fLarga(hoy());
   }catch(e){console.error('[render]',e);}
