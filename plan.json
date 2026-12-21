@@ -4061,91 +4061,6 @@
   ]
  },
  "2026-12-22": {
-  "t": "intervalos",
-  "ic": "⚡",
-  "tit": "Intervalos 4×400 m @12.7 (descarga)",
-  "dur": "40 min",
-  "obj": "4 series de 400 m a 12.7 km/h · 1% · descanso 2 min caminando a 5-6 km/h · RPE esperado 6",
-  "bloques": [
-   {
-    "f": "Antes",
-    "items": [
-     {
-      "n": "Chequeo de salud",
-      "d": "Antes de empezar",
-      "c": "Si tienes fiebre, presión en el pecho, tos fuerte o el pulso en reposo 10 o más por encima de lo normal: hoy solo caminas 20 min a 5-6 km/h y lo anotas."
-     },
-     {
-      "n": "Test de la grada",
-      "d": "Antes de correr",
-      "c": "Baja una grada apoyando la pierna derecha. Si duele 3/10 o más, hoy no corres: haces roller, movilidad y lo anotas."
-     },
-     {
-      "n": "Foam roller",
-      "d": "Cuádriceps y aductores · 60 s por zona y pierna",
-      "c": "Rueda lento (2-3 cm/s) desde la cadera hasta 5 cm antes de la rótula. Nunca sobre la rodilla. Presión máxima 6/10.",
-      "yt": "foam roller cuadriceps aductores tecnica"
-     }
-    ]
-   },
-   {
-    "f": "Calentamiento",
-    "items": [
-     {
-      "n": "Calentamiento",
-      "d": "8 min · 7→8 km/h · 0%",
-      "c": "Trote muy suave, respiración por la nariz. Sube de 7 a 8 km/h en los últimos 3 minutos."
-     },
-     {
-      "n": "Drills de técnica",
-      "d": "A-skip 2×20 m · B-skip 2×20 m",
-      "c": "A-skip: rodilla arriba a 90°, brazo contrario, apoyo en la punta bajo la cadera. B-skip: igual, pero extiende la pierna adelante y \"rasca\" el piso hacia atrás. Tronco erguido.",
-      "yt": "A skip B skip tecnica de carrera"
-     }
-    ]
-   },
-   {
-    "f": "Principal",
-    "items": [
-     {
-      "n": "Serie 1",
-      "d": "400 m @ 12.7 km/h · 1% → 2 min a 5-6 km/h",
-      "c": "Misma velocidad que el martes pasado, una serie menos por la descarga. Cada serie dura 1:53. Pasos cortos y rápidos."
-     },
-     {
-      "n": "Serie 2",
-      "d": "400 m @ 12.7 km/h · 1% → 2 min a 5-6 km/h"
-     },
-     {
-      "n": "Serie 3",
-      "d": "400 m @ 12.7 km/h · 1% → 2 min a 5-6 km/h"
-     },
-     {
-      "n": "Serie 4",
-      "d": "400 m @ 12.7 km/h · 1% → 2 min a 5-6 km/h",
-      "k": 1
-     }
-    ]
-   },
-   {
-    "f": "Cierre",
-    "items": [
-     {
-      "n": "Enfriamiento anti-mareo",
-      "d": "5 min · 6 km/h · 0%",
-      "c": "Los 5 minutos completos a 6 km/h, no 3. Obligatorio antes de bajarte de la trotadora: evita el mareo y cuida la rodilla."
-     }
-    ]
-   }
-  ],
-  "tips": [
-   "Hoy no toca subir de nivel: Semana de descarga (cada 4.ª semana): menos volumen de carrera y mismas velocidades, para que el cuerpo asimile lo ganado. El 15-dic completaste las 5 series a 12.7 con esfuerzo 5.5: el 28-dic pasas a 12.9 km/h si la rodilla sigue en 2 o menos.",
-   "Si en alguna serie la rodilla pasa de 2, para ahí y anótalo.",
-   "Los 5 min de enfriamiento completos."
-  ],
-  "hora": "Madrugada"
- },
- "2026-12-23": {
   "t": "pecho",
   "ic": "💪",
   "tit": "Pecho + abdomen con tests",
@@ -4266,7 +4181,7 @@
   "hora": "Madrugada",
   "tips": [
    "Para subir de nivel: si el press sale 3 × 10 con 16 kg, técnica limpia y esfuerzo 8 o menos, la próxima semana pasa a 3 × 12 con 16 kg (ya es tu mancuerna más pesada).",
-   "Los tests van primero, en fresco. El miércoles 16 no quedó hecho, así que hoy toca el test. Última medición (9-dic): 56 abdominales (aprobar 52, meta 58) y 46 push-ups (aprobar 43, meta 48).",
+   "Movido del miércoles al martes por tu guardia, para correr la contrarreloj el miércoles. Los tests van primero, en fresco: el miércoles 16 no quedaron hechos. Última medición (9-dic): 56 abdominales (aprobar 52, meta 58) y 46 push-ups (aprobar 43, meta 48).",
    "No agregues series a lo planificado."
   ],
   "nivel": {
@@ -4278,7 +4193,7 @@
    "sube": "pasa a 3 × 12 con 16 kg"
   }
  },
- "2026-12-24": {
+ "2026-12-23": {
   "t": "ritmo",
   "ic": "⏱️",
   "tit": "Contrarreloj 3.219 m (TEST)",
@@ -4351,11 +4266,20 @@
    }
   ],
   "tips": [
-   "Hoy es medición, no sube de nivel: es tu primera contrarreloj en la distancia de la prueba (adelantada a esta semana de descarga para tener tu línea base). La próxima es el jueves 21-ene.",
+   "Hoy es medición, no sube de nivel: tu primera contrarreloj en la distancia de la prueba, movida del jueves al miércoles por tu guardia. La próxima es el jueves 21-ene.",
    "No es para reventarte: corre parejo y deja el esfuerzo fuerte para el último km.",
    "Registra el tiempo, FC promedio, FC máxima, cadencia, distancia de la cinta, potencia y rodilla, como en un ritmo.",
    "Inicia el reloj al empezar el calentamiento."
   ]
+ },
+ "2026-12-24": {
+  "t": "descanso",
+  "ic": "😴",
+  "tit": "Guardia: sin entrenamiento",
+  "dur": "—",
+  "obj": "Día de guardia: no hay sesión. Si puedes, camina un poco y estira dentro del edificio.",
+  "bloques": [],
+  "hora": "—"
  },
  "2026-12-25": {
   "t": "piernas",
