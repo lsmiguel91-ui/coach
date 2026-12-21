@@ -77,6 +77,7 @@ ramas remotas; no estorba.
 - **Registro por ejercicio** (desde 4-nov): cada ejercicio de fuerza muestra una casilla por
   serie prellenada con lo planificado, casilla de kg donde aplica, y botón "tal cual". Los
   tests van sin prellenar, con la meta como pista. Se guarda en `dias[fecha].e`.
+- **Progreso → Carrera (21-dic):** velocidad por semana de intervalos, ritmo y contrarreloj (con líneas de aprobar 13.6 y meta 14) y pulso promedio de trote y fondo (líneas 145 y 150). Solo sesiones marcadas completas; la contrarreloj se convierte a km/h con su tiempo.
 - **Gráficos de Progreso** alimentados con lo registrado, combinados con el histórico fijo
   hasta la semana del 12-18 oct.
 - **Las semanas se nombran por fechas** ("2–8 nov"), nunca por número correlativo.

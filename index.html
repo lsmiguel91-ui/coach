@@ -157,6 +157,8 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
     <div class="card"><div class="ttl">⌚ Registro Garmin (últimas sesiones)</div><div id="garmin-tbl"></div></div>
     <div class="card"><div class="ttl">Push-ups AMRAP por semana</div><div id="chart-pushups"></div></div>
     <div class="card"><div class="ttl">Abd. militares y plancha</div><div id="chart-core"></div></div>
+    <div class="card"><div class="ttl">🏃 Carrera — velocidad por semana (km/h)</div><div id="chart-vel"></div><div class="muted" style="font-size:12px;margin-top:6px">Velocidad de la banda en las sesiones marcadas completas. La contrarreloj se convierte a km/h con su tiempo. Líneas: 13.6 aprobar · 14 meta.</div></div>
+    <div class="card"><div class="ttl">❤️ Pulso en días suaves (trote y fondo)</div><div id="chart-fc"></div><div class="muted" style="font-size:12px;margin-top:6px">Pulso promedio. Si baja a la misma velocidad, estás más en forma. Líneas: 145 (para subir) · 150 (tope).</div></div>
     <div class="card"><div class="ttl">🏁 Meta de carrera — 3.219 m</div>
       <table><tr><th>Velocidad</th><th>Tiempo</th><th>Lectura</th></tr>
       <tr><td>12.0 km/h</td><td>16:06</td><td>Nivel actual aprox.</td></tr>
@@ -180,8 +182,8 @@ pre{white-space:pre-wrap;font:12px/1.5 'Inter',sans-serif;background:#F7FAFC !im
 <script>
 // La URL del Apps Script NO va en el código: el repositorio es público y ese endpoint
 // no tiene autenticación. Se pide una vez por dispositivo y queda en localStorage.
-const APP_VERSION='2026-12-19'; // igual que VERSION en sw.js (interno, para el caché)
-const APP_FECHA='19-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
+const APP_VERSION='2026-12-21'; // igual que VERSION en sw.js (interno, para el caché)
+const APP_FECHA='21-dic-2026'; // lo que ve él: cambiar a la fecha de cada publicación
 const SK_URL='coach_gas_url';
 let SCRIPT_URL=(()=>{try{return localStorage.getItem(SK_URL)||'';}catch(e){return '';}})();
 const URL_VALIDA=u=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test((u||'').trim());
@@ -580,11 +582,14 @@ function copiar(){const t=document.getElementById('rtext').textContent,b=documen
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>{});else ok();}
 
 // ---------- progreso ----------
-function renderChart(divId,series,labels,maxY){
+function renderChart(divId,series,labels,maxY,minY,refs){
+  minY=minY||0;refs=refs||[];
   const W=640,H=210,P=34,cont=document.getElementById(divId);if(!cont)return;const n=labels.length;
-  const xs=i=>P+i*(W-2*P)/(n-1),ys=v=>H-P-(v/maxY)*(H-2*P);
+  const xs=i=>n>1?P+i*(W-2*P)/(n-1):W/2,ys=v=>H-P-((v-minY)/(maxY-minY))*(H-2*P);
   let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">';
-  for(let g=0;g<=4;g++){const y=H-P-g*(H-2*P)/4;s+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="#E2EBF2"/><text x="${P-6}" y="${y+4}" fill="#7B8894" font-size="10" text-anchor="end">${Math.round(g*maxY/4)}</text>`;}
+  const dec=(maxY-minY)<10?1:0;
+  for(let g=0;g<=4;g++){const y=H-P-g*(H-2*P)/4;s+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="#E2EBF2"/><text x="${P-6}" y="${y+4}" fill="#7B8894" font-size="10" text-anchor="end">${(minY+g*(maxY-minY)/4).toFixed(dec)}</text>`;}
+  refs.forEach(r=>{const y=ys(r.v);s+=`<line x1="${P}" y1="${y}" x2="${W-P}" y2="${y}" stroke="${r.color}" stroke-dasharray="5 4"/><text x="${W-P}" y="${y-4}" fill="${r.color}" font-size="10" text-anchor="end">${r.t}</text>`;});
   labels.forEach((l,i)=>s+=`<text x="${xs(i)}" y="${H-P+16}" fill="#7B8894" font-size="9" text-anchor="middle">${l}</text>`);
   series.forEach(sr=>{let d='',st=false;sr.data.forEach((v,i)=>{if(v==null)return;d+=(st?' L':'M')+xs(i)+' '+ys(v);st=true;});
     s+=`<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="2.5"/>`;
@@ -610,6 +615,40 @@ function porSemana(pred,soloMarcas){
       out[w]=Math.max(out[w]==null?-1:out[w],mx);});});
   return out;
 }
+// Carrera: velocidad de la banda (intervalos y ritmo, sesiones marcadas completas) y
+// contrarreloj convertida a km/h con su tiempo; pulso promedio de trote y fondo.
+function kmhSesion(p){let mx=null;(p.bloques||[]).forEach(b=>(b.items||[]).forEach(x=>{
+  const m=String(x.d||'').match(/@\s*(\d+(?:[.,]\d+)?)\s*km\/h/i);if(m){const v=parseFloat(m[1].replace(',','.'));if(mx==null||v>mx)mx=v;}}));return mx;}
+function carreraPorSemana(){
+  const int={},rit={},crr={},tro={},fon={};
+  const pon=(o,w,v,f)=>{if(v==null||isNaN(v))return;o[w]=o[w]==null?v:f(o[w],v);};
+  Object.keys(datos.dias||{}).forEach(k=>{const d=datos.dias[k]||{},p=PLAN[k];if(!p)return;const w=semDe(k);
+    if(/contrarreloj/i.test(p.tit||'')){let n=0;(p.bloques||[]).forEach(b=>(b.items||[]).forEach(x=>{const id=idEj(x.n,n++);const cp=capDe(x);
+      if(cp&&cp.test){const e=(d.e||{})[id];const sg=e?aNum((e.v||[])[0]):null;if(sg&&sg>300)pon(crr,w,Math.round(3219/sg*3.6*10)/10,Math.max);}}));return;}
+    if(!d.ok)return;
+    if(p.t==='intervalos')pon(int,w,kmhSesion(p),Math.max);
+    else if(p.t==='ritmo')pon(rit,w,kmhSesion(p),Math.max);
+    else if(p.t==='trote'||p.t==='fondo'){const f=numV((d.m||{}).fcp);pon(p.t==='trote'?tro:fon,w,f,Math.min);}
+  });
+  return {int,rit,crr,tro,fon};
+}
+function pintarCarrera(){
+  const c=carreraPorSemana(),todas=[].concat(...Object.values(c).map(o=>Object.keys(o).map(Number)));
+  const vel=document.getElementById('chart-vel'),fc=document.getElementById('chart-fc');
+  if(!todas.length){const t='<div class="muted">Aún no hay sesiones de carrera completas.</div>';if(vel)vel.innerHTML=t;if(fc)fc.innerHTML=t;return;}
+  const fin=Math.max(semDe(hoy()),...todas),ini=Math.max(Math.min(...todas),fin-11);
+  const SEM=[];for(let w=ini;w<=fin;w++)SEM.push(w);
+  const ser=o=>SEM.map(w=>o[w]==null?null:o[w]);
+  const sI=ser(c.int),sR=ser(c.rit),sC=ser(c.crr),sT=ser(c.tro),sF=ser(c.fon),lab=SEM.map(etiqSem);
+  const vs=[].concat(sI,sR,sC).filter(v=>v!=null);
+  const vmin=Math.floor(Math.min(11,...vs)),vmax=vmin+Math.ceil(Math.max(14.5,...vs)-vmin);
+  renderChart('chart-vel',[{name:'Intervalos',color:'#5F829B',data:sI},{name:'Ritmo',color:'#4E9A73',data:sR},{name:'Contrarreloj',color:'#C0392B',data:sC}],lab,vmax,vmin,
+    [{v:13.6,t:'aprobar 13.6',color:'#C48A2C'},{v:14,t:'meta 14',color:'#4E9A73'}]);
+  const fs=[].concat(sT,sF).filter(v=>v!=null);
+  const fmin=Math.floor(Math.min(130,...fs)/10)*10,fmax=fmin+Math.ceil((Math.max(160,...fs)-fmin)/20)*20;
+  renderChart('chart-fc',[{name:'Trote',color:'#5F829B',data:sT},{name:'Fondo',color:'#8E6BB0',data:sF}],lab,fmax,fmin,
+    [{v:145,t:'145',color:'#4E9A73'},{v:150,t:'150',color:'#C48A2C'}]);
+}
 function pintarProgreso(){
   const nPush=porSemana(id=>/amrap|push-?ups/.test(id)&&!/ancho|elevados|pies/.test(id),true);
   const nAbd =porSemana(id=>/abdominales-militares/.test(id),true);
@@ -626,6 +665,7 @@ function pintarProgreso(){
   const sAbd=serie(HISTORIAL.abd_mil,nAbd),sPla=serie(HISTORIAL.plancha_seg,nPla),sHol=serie(HISTORIAL.hollow_seg,nHol);
   renderChart('chart-pushups',[{name:'Total AMRAP',color:'#5F829B',data:sPush},{name:'Corridas',color:'#4E9A73',data:sCorr}],SEM.map(etiqSem),tope([sPush,sCorr],60));
   renderChart('chart-core',[{name:'Abd. militares',color:'#4E9A73',data:sAbd},{name:'Plancha (s)',color:'#C48A2C',data:sPla},{name:'Hollow (s)',color:'#8DA9BD',data:sHol}],SEM.map(etiqSem),tope([sAbd,sPla,sHol],170));
+  pintarCarrera();
   document.getElementById('hitos').innerHTML=HISTORIAL.semanas.map((s,i)=>'<b>'+rangoDeSem(s)+':</b> '+HISTORIAL.carrera[i]).join('<br>');
   const rows=Object.keys(datos.dias||{}).filter(k=>{const m=datos.dias[k].m||{};return GF.some(([id])=>m[id]);}).sort().reverse().slice(0,12);
   document.getElementById('garmin-tbl').innerHTML=rows.length?'<table><tr><th>Día</th><th>Sesión</th><th>FC prom</th><th>FC máx</th><th>Cad.</th><th>Rod.</th></tr>'+rows.map(k=>{const m=datos.dias[k].m;return `<tr><td>${parseISO(k).getDate()}/${parseISO(k).getMonth()+1}</td><td>${PLAN[k]?PLAN[k].ic:''}</td><td>${m.fcp||'—'}</td><td>${m.fcm||'—'}</td><td>${m.cad||'—'}</td><td>${m.rod||'—'}</td></tr>`;}).join('')+'</table>':'<div class="muted">Aún no hay datos. Llénalos en cada sesión y aquí verás tu evolución.</div>';
