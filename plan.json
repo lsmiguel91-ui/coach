@@ -4891,7 +4891,7 @@
   ],
   "hora": "Madrugada",
   "tips": [
-   "Para subir de nivel: si los 4 bloques de abdominales salen en 25 o más, limpios y sin fatiga final, con esfuerzo 8 o menos y la rodilla mañana en 2 o menos, la próxima semana pasa a 5 bloques.",
+   "Para subir de nivel: si los 4 bloques de abdominales salen en 25 o más, limpios y sin fatiga final, con esfuerzo 8 o menos y la rodilla mañana en 2 o menos, la próxima semana pasa a 3 bloques de 45 s con meta 30 (bloques más largos para aguantar los 90 s del test).",
    "Peso muerto: si la última serie pierde técnica (espalda redonda), haz 10 en vez de 12."
   ],
   "nivel": {
@@ -4901,7 +4901,7 @@
     "ej": "Abdominales militares en bloques",
     "min": 25
    },
-   "sube": "pasa a 5 bloques de 30 s"
+   "sube": "pasa a 3 bloques de 45 s con meta 30"
   }
  },
  "2027-01-02": {

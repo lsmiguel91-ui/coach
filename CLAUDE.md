@@ -20,7 +20,7 @@ Luis Miguel. Edad, peso, talla, ciudad y altitud, institución y horario exacto:
 El examen 2026 no lo rinde; entrena con intensidad moderada-alta sin presión de fecha.
 
 ## Estructura semanal fija (no cambiar días ni tipo salvo que él lo pida)
-Lun trote moderado · Mar intervalos · Mié pecho + abdomen con tests (abd. militares 1'30" + AMRAP push-ups) · Jue ritmo · Vie piernas que protegen la rodilla + abd. por velocidad · Sáb fondo + pecho corto · Dom descanso.
+Lun trote moderado · Mar intervalos · Mié pecho + abdomen con tests (abd. militares 1'30" + AMRAP push-ups) · Jue ritmo · Vie piernas que protegen la rodilla + abd. por velocidad · Sáb fondo + abdomen corto · Dom descanso. (El sábado era «fondo + pecho corto»; cambiado desde el 4-ene-2027 a pedido de Luis Miguel, 27-dic-2026: los push-ups ya llegaron a la meta y lo que falta es trote y abdominales.)
 Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, abd, descanso.
 
 ## Reglas de progresión (aplicar cada domingo con los datos de la semana)
@@ -32,6 +32,11 @@ Tipos válidos en plan.json: trote, intervalos, ritmo, fondo, pecho, piernas, ab
 6. Abd. militares: series fijas hasta que todas salgan limpias sin fatiga final; luego +5 reps por serie. Push-ups: mantener volumen moderado (no agotar antes del test).
 6b. **Los dos tests del miércoles van siempre al inicio de la sesión, en fresco** (desde el 11-nov-2026): activación corta, test de abdominales militares, 3 min de descanso, AMRAP de push-ups, y recién después todo el trabajo de pecho. Nunca al final: un test hecho con el pecho ya cansado no mide su capacidad ni se parece a la prueba oficial. Si por el test se le cae la última serie de press o de fondos, se quita esa serie y se anota; no cuenta como retroceso.
 6c. **Los tests del 11-nov-2026 en adelante no son comparables con los anteriores**, que se tomaban al final de la sesión. El salto de esa semana no es mejora real: la línea base limpia arranca ahí. No aplicar la regla 1 (máximo ~10 % semanal) sobre ese salto ni celebrarlo como progreso.
+6d. **Enfoque en lo que falta: trote y abdominales** (aprobado por Luis Miguel el 27-dic-2026; rige desde la semana del 4-ene-2027). Push-ups llegó a la meta (48 el 22-dic): queda en mantenimiento y el AMRAP del miércoles solo confirma que se sostiene. Abdominales (54-56, meta 58) y carrera reciben la prioridad.
+    - **Ritmo del test de abdominales:** 20 cada 30 s (20 · 40 · 60). A 18 cada 30 s el techo es 54.
+    - **Viernes, abdominales por resistencia** (reemplaza los bloques de 30 s y el «+5 reps por serie» de la regla 6 en ese día): escalera 3×45 s con meta 30 por bloque y 60 s de descanso → 2×60 s con meta 40 y 90 s de descanso → 1×90 s de ensayo con meta 58-60. Sube un peldaño por semana si todos los bloques llegan a la meta, limpios (escápula completa) y con esfuerzo ≤8; si no, repite. Al cumplir el ensayo de 90 s, vuelve a 2×60 s con meta 42 y repite la escalera con +2 por bloque. Tip «Para subir de nivel» y `nivel` (reps con `min` = meta del bloque) dicen el peldaño que sigue.
+    - **Sábado, abdomen corto** después del fondo: push-ups 1×20 (mantenimiento), abdominales militares 2×45 s a ritmo de prueba (20 cada 30 s, sin llegar al máximo) y plancha 2×45 s. Sin `nivel` propio: el `nivel` del sábado sigue siendo el del fondo.
+    - **Lunes, aceleraciones:** al final del trote, antes del enfriamiento, 4×20 s a la velocidad de aprobar (13,6 km/h) con 1 min a 7 km/h entre ellas. Solo con la rodilla ≤2; si llega a 3, se cortan. La semana que se agregan, el trote no sube velocidad ni minutos (regla 1). Suben un poco la FC promedio de la actividad: al aplicar la regla 2, tolerar hasta +2 ppm sobre el tope.
 7. Rodilla derecha (historial de dolor medial bajo la articulación). Criterio acordado con Luis Miguel el 12-dic-2026; lo que manda es **cómo amanece al día siguiente**, no el pico de la sesión:
    - **0-2/10** → progresa normal con las reglas 1-4 (un 1 o un 2 no frena: si no, nunca se sube de nivel).
    - **3-4 en la sesión, pero al día siguiente ≤2** → termina la sesión; esa semana mantener carga de carrera, sin subir.
