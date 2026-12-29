@@ -151,6 +151,8 @@ Commits con la línea: Co-Authored-By: Claude <noreply@anthropic.com>
   Drive `title contains 'coach_privado' or title contains 'coach_acuerdo'` (por fecha de modificación) y leer el
   privado más reciente y los acuerdos posteriores a él. Si algo se contradice, vale lo más reciente. Bajarlos con
   `download_file_content`; `read_file_content` devuelve vacío un archivo recién creado y corta los largos.
+- **Ponerse al día:** la primera vez que un chat que ya existía lea esta regla, anota también, sin que él lo pida, lo
+  acordado en ese chat desde el último archivo privado y que no esté en la app, en este repo ni en Drive.
 - **No pedirle lo que la sesión puede hacer:** ni llevar mensajes de un chat a otro, ni repetir lo ya acordado.
 - Nunca escribir el acuerdo en un commit ni en este repo si trae datos personales: es público.
 - El plan de cada semana y las reglas siguen en `plan.json` y en este repo; aquí van los acuerdos que no caben ahí
