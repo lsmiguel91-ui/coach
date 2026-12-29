@@ -138,6 +138,24 @@ Si alguna vez sí se cambia index.html: subir `VERSION` en sw.js y `APP_VERSION`
 **Lo que él verifica es solo la fecha:** la app muestra «App actualizada DD-mmm-AAAA» junto al estado de sincronización; al publicar, decirle «verifica que diga App actualizada <fecha de hoy>». No darle números de versión ni pedirle nada en git.
 Commits con la línea: Co-Authored-By: Claude <noreply@anthropic.com>
 
+## Acuerdos entre la nube y la PC
+
+**Cada acuerdo se anota el mismo día, ida y vuelta entre la nube y la PC (28-dic-2026).** Ningún chat ve al otro
+(nube, PC, rutina programada): todos escriben y leen los acuerdos en la carpeta `Entrenamiento` de Drive.
+
+- **Escribir:** todo lo que el usuario decida o cambie en el chat y que no quede en la app ni en este repo se anota
+  antes de cerrar la respuesta, sin que él lo pida, en un archivo corto `coach_acuerdo_AAAA-MM-DD_<nube|pc>_<tema>.md`
+  (hora de Ecuador): qué se decidió, por qué y qué plan reemplaza. Al cerrar una etapa se incorporan al archivo
+  privado completo. Decirle en una línea que quedó anotado o, si el conector de Drive no está, que **no** quedó.
+- **Leer:** antes de responder sobre su situación o sus planes, **también en un chat que ya estaba abierto**, buscar en
+  Drive `title contains 'coach_privado' or title contains 'coach_acuerdo'` (por fecha de modificación) y leer el
+  privado más reciente y los acuerdos posteriores a él. Si algo se contradice, vale lo más reciente. Bajarlos con
+  `download_file_content`; `read_file_content` devuelve vacío un archivo recién creado y corta los largos.
+- **No pedirle lo que la sesión puede hacer:** ni llevar mensajes de un chat a otro, ni repetir lo ya acordado.
+- Nunca escribir el acuerdo en un commit ni en este repo si trae datos personales: es público.
+- El plan de cada semana y las reglas siguen en `plan.json` y en este repo; aquí van los acuerdos que no caben ahí
+  (salud, horarios, lesiones, cambios puntuales). Vale también para la rutina del domingo.
+
 ## Dónde se trabaja (corregido 12-dic-2026: principal en la PC, la nube es respaldo)
 - **Principal = la PC del usuario, dentro de OFICINA PERSONAL** (carpeta `OneDrive\Oficina personal`, agentes `coach` y `sistemas`). El clon de este repo está en `C:\PERSONAL\apps\coach`, fuera de OneDrive.
 - **Nube = respaldo:** una sesión de Claude Code en la nube (claude.ai/code o la app Claude del celular) solo cuando la PC está apagada o para algo puntual. Lo que haga queda en `main` y la PC lo trae al volver.
