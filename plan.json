@@ -4631,7 +4631,7 @@
   "ic": "💪",
   "tit": "Pecho + abdomen con tests",
   "dur": "40 min",
-  "obj": "Tests al inicio y en fresco: abd. militares 1'30\" y AMRAP push-ups · después pecho corto (sin push-ups extra) · RPE 6-7",
+  "obj": "Tests al inicio y en fresco: abd. militares 1'30\" y AMRAP push-ups · luego abdomen · pecho opcional si los hombros dan · RPE 6-7",
   "bloques": [
    {
     "f": "Activación",
@@ -4680,7 +4680,30 @@
     ]
    },
    {
-    "f": "Pecho",
+    "f": "Abdomen complementario",
+    "items": [
+     {
+      "n": "Hollow body hold",
+      "d": "2 × 40 s",
+      "c": "Boca arriba, lumbar pegada al piso, brazos y piernas estirados elevados. Si la lumbar se despega, sube un poco las piernas.",
+      "yt": "hollow body hold tecnica"
+     },
+     {
+      "n": "Elevaciones de piernas",
+      "d": "2 × 15",
+      "c": "Piernas juntas, sube a 90° y baja lento sin tocar el piso. Lumbar pegada.",
+      "yt": "leg raises tecnica"
+     },
+     {
+      "n": "Plancha isométrica",
+      "d": "2 × 40 s",
+      "c": "Dos planchas tranquilas, sin intento máximo. Codos bajo los hombros, glúteos apretados, abdomen activo. Respira.",
+      "yt": "plancha abdominal tecnica correcta"
+     }
+    ]
+   },
+   {
+    "f": "Pecho (opcional: solo si los hombros dan)",
     "items": [
      {
       "n": "Rotación externa con banda",
@@ -4708,36 +4731,13 @@
       "yt": "fondos en banco triceps tecnica"
      }
     ]
-   },
-   {
-    "f": "Abdomen complementario",
-    "items": [
-     {
-      "n": "Hollow body hold",
-      "d": "2 × 40 s",
-      "c": "Boca arriba, lumbar pegada al piso, brazos y piernas estirados elevados. Si la lumbar se despega, sube un poco las piernas.",
-      "yt": "hollow body hold tecnica"
-     },
-     {
-      "n": "Elevaciones de piernas",
-      "d": "2 × 15",
-      "c": "Piernas juntas, sube a 90° y baja lento sin tocar el piso. Lumbar pegada.",
-      "yt": "leg raises tecnica"
-     },
-     {
-      "n": "Plancha isométrica",
-      "d": "2 × 40 s",
-      "c": "Dos planchas tranquilas, sin intento máximo. Codos bajo los hombros, glúteos apretados, abdomen activo. Respira.",
-      "yt": "plancha abdominal tecnica correcta"
-     }
-    ]
    }
   ],
   "hora": "Madrugada",
   "tips": [
-   "Para subir de nivel: si el press sale 3 × 12 con 16 kg, técnica limpia y esfuerzo 8 o menos, la próxima semana pasa a 3 × 14 con 16 kg.",
-   "Último test (22-dic): 48 push-ups, ya en la meta (48), y 54 abdominales (aprobar 52, meta 58). Hoy los tests van primero, en fresco.",
-   "Cambio por lo que anotaste: después de los tests los hombros quedan cansados, así que se quitaron las push-ups de agarre ancho y de pies elevados (el AMRAP ya es ese trabajo) y los fondos bajan a 12. Si el press no sale, quita la última serie y anótalo: no cuenta como retroceso.",
+   "Para subir de nivel: si haces el press 3 × 12 con 16 kg, técnica limpia y esfuerzo 8 o menos, la próxima semana pasa a 3 × 14 con 16 kg. Si hoy no lo haces, se repite igual: no es retroceso.",
+   "Lo importante hoy son los dos tests, en fresco. Último (22-dic): 48 push-ups (meta 48) y 54 abdominales (aprobar 52, meta 58). Abdominales a 20 cada 30 s.",
+   "Después de los tests haz el abdomen complementario. El bloque de pecho es opcional: si los hombros quedaron cansados, sáltalo y marca la sesión como completa igual. Push-ups ya está en la meta y se mantiene con el test.",
    "No agregues series a lo planificado."
   ],
   "nivel": {
