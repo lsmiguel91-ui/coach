@@ -4629,9 +4629,9 @@
  "2026-12-30": {
   "t": "pecho",
   "ic": "💪",
-  "tit": "Pecho + abdomen con tests",
-  "dur": "40 min",
-  "obj": "Tests al inicio y en fresco: abd. militares 1'30\" y AMRAP push-ups · luego abdomen · pecho opcional si los hombros dan · RPE 6-7",
+  "tit": "Tests + abdomen",
+  "dur": "25 min",
+  "obj": "Tests al inicio y en fresco: abd. militares 1'30\" y AMRAP push-ups · después solo abdomen · RPE 6-7",
   "bloques": [
    {
     "f": "Activación",
@@ -4650,7 +4650,7 @@
      {
       "n": "Abdominales militares 1'30\"",
       "d": "1 serie máxima SIN PAUSA · aprobar 52 · meta 58",
-      "c": "Pies fijos, rodillas a 90°, manos cruzadas al pecho. Los omóplatos despegan por completo y los codos tocan los muslos. Ritmo nuevo: 20 cada 30 s (20 a los 30 s, 40 a los 60 s, 60 al final). Con 18 cada 30 s se llega justo a 54, tu marca de siempre. Si arde, baja un poco el ritmo pero no te detengas. Anota reps a los 30, 60 y 90 s.",
+      "c": "Pies fijos, rodillas a 90°, manos cruzadas al pecho. Los omóplatos despegan por completo y los codos tocan los muslos. Ritmo nuevo: 20 cada 30 s (20 a los 30 s, 40 a los 60 s, 60 al final). Si arde, baja un poco el ritmo pero no te detengas. Anota reps a los 30, 60 y 90 s.",
       "yt": "abdominales militares tecnica correcta",
       "k": 1
      }
@@ -4701,53 +4701,14 @@
       "yt": "plancha abdominal tecnica correcta"
      }
     ]
-   },
-   {
-    "f": "Pecho (opcional: solo si los hombros dan)",
-    "items": [
-     {
-      "n": "Rotación externa con banda",
-      "d": "2 × 15",
-      "c": "Codo pegado al cuerpo a 90°, gira el antebrazo hacia afuera contra la banda y vuelve lento. Protege el hombro antes del pecho.",
-      "yt": "rotacion externa hombro banda elastica"
-     },
-     {
-      "n": "Press mancuernas banco plano",
-      "d": "3 × 12 · 16 kg",
-      "c": "Sube de 3 × 10 a 3 × 12 con 16 kg: las 3 series salieron limpias. Escápulas juntas y apoyadas en el banco, baja en 2 s hasta el pecho, codos a 45° del cuerpo. Si el hombro derecho molesta, para.",
-      "yt": "press de pecho con mancuernas tecnica",
-      "k": 1
-     },
-     {
-      "n": "Plank shoulder taps",
-      "d": "2 × 12 por lado",
-      "c": "En plancha alta, toca el hombro contrario alternando sin mover la cadera. Pies separados para más estabilidad.",
-      "yt": "plank shoulder taps"
-     },
-     {
-      "n": "Fondos en banco",
-      "d": "2 × 12",
-      "c": "Manos en el borde del banco, piernas estiradas, baja hasta 90° de codo y sube. Codos hacia atrás, no abiertos.",
-      "yt": "fondos en banco triceps tecnica"
-     }
-    ]
    }
   ],
   "hora": "Madrugada",
   "tips": [
-   "Para subir de nivel: si haces el press 3 × 12 con 16 kg, técnica limpia y esfuerzo 8 o menos, la próxima semana pasa a 3 × 14 con 16 kg. Si hoy no lo haces, se repite igual: no es retroceso.",
-   "Lo importante hoy son los dos tests, en fresco. Último (22-dic): 48 push-ups (meta 48) y 54 abdominales (aprobar 52, meta 58). Abdominales a 20 cada 30 s.",
-   "Después de los tests haz el abdomen complementario. El bloque de pecho es opcional: si los hombros quedaron cansados, sáltalo y marca la sesión como completa igual. Push-ups ya está en la meta y se mantiene con el test.",
+   "Hoy no hay nivel que ganar: es día de medir. Último test (22-dic): 54 abdominales (aprobar 52, meta 58) y 48 push-ups (meta 48).",
+   "Sin pecho después de los tests: el press pasó al sábado. Así también llegas mejor a la contrarreloj de mañana.",
    "No agregues series a lo planificado."
-  ],
-  "nivel": {
-   "rpe": 8,
-   "reps": {
-    "ej": "Press mancuernas",
-    "min": 12
-   },
-   "sube": "pasa a 3 × 14 con 16 kg"
-  }
+  ]
  },
  "2026-12-31": {
   "t": "ritmo",
@@ -4892,7 +4853,8 @@
   "hora": "Madrugada",
   "tips": [
    "Para subir de nivel: si los 4 bloques de abdominales salen en 25 o más, limpios y sin fatiga final, con esfuerzo 8 o menos y la rodilla mañana en 2 o menos, la próxima semana pasa a 3 bloques de 45 s con meta 30 (bloques más largos para aguantar los 90 s del test).",
-   "Peso muerto: si la última serie pierde técnica (espalda redonda), haz 10 en vez de 12."
+   "Peso muerto: si la última serie pierde técnica (espalda redonda), haz 10 en vez de 12.",
+   "Si hoy no amaneces bien, descansa: mañana sábado haces estos abdominales y dejas el press."
   ],
   "nivel": {
    "rpe": 8,
@@ -4907,9 +4869,9 @@
  "2027-01-02": {
   "t": "fondo",
   "ic": "🏃",
-  "tit": "Fondo suave 25 min + pecho corto",
+  "tit": "Fondo suave 25 min + abdomen y pecho",
   "dur": "55 min",
-  "obj": "9.5 km/h · 1.5% · RPE ≤6 · FC promedio ≤150 · pasos cortos y rápidos (165) · luego pecho corto",
+  "obj": "9.5 km/h · 1.5% · RPE ≤6 · FC promedio ≤150 · pasos cortos y rápidos (165) · luego abdomen y pecho",
   "bloques": [
    {
     "f": "Antes",
@@ -4964,24 +4926,36 @@
     ]
    },
    {
-    "f": "Pecho corto",
+    "f": "Abdomen corto",
     "items": [
      {
-      "n": "Push-ups",
+      "n": "Abdominales militares a ritmo de prueba",
+      "d": "2 × 45 s · descanso 60 s · meta 30",
+      "c": "Ritmo de 20 cada 30 s, sin llegar al máximo. Escápula completa al piso en cada repetición.",
+      "yt": "abdominales militares tecnica correcta"
+     }
+    ]
+   },
+   {
+    "f": "Pecho",
+    "items": [
+     {
+      "n": "Rotación externa con banda",
       "d": "2 × 15",
+      "c": "Codo pegado al cuerpo a 90°, gira el antebrazo hacia afuera contra la banda y vuelve lento. Protege el hombro antes del pecho.",
+      "yt": "rotacion externa hombro banda elastica"
+     },
+     {
+      "n": "Press mancuernas banco plano",
+      "d": "3 × 10 · 16 kg",
+      "c": "Va el sábado y ya no después de los tests, con los hombros descansados. Escápulas juntas y apoyadas en el banco, baja en 2 s hasta el pecho, codos a 45° del cuerpo. Si el hombro derecho molesta, para.",
+      "yt": "press de pecho con mancuernas tecnica"
+     },
+     {
+      "n": "Push-ups",
+      "d": "1 × 20",
       "c": "Cuerpo recto, pecho casi al piso.",
       "yt": "flexiones de pecho tecnica correcta"
-     },
-     {
-      "n": "Plank shoulder taps",
-      "d": "2 × 12 por lado",
-      "c": "Sin mover la cadera.",
-      "yt": "plank shoulder taps"
-     },
-     {
-      "n": "Plancha isométrica",
-      "d": "2 × 45 s",
-      "c": "Glúteos y abdomen apretados."
      }
     ]
    }
@@ -4989,6 +4963,8 @@
   "hora": "Madrugada",
   "tips": [
    "Para subir de nivel: si completas los 25 min con pulso promedio 145 o menos, esfuerzo 6 o menos y la rodilla en 2 o menos hoy y mañana, la próxima semana pasa a 30 min.",
+   "Si ayer viernes no entrenaste: haz aquí los abdominales del viernes (4 × 30 s, meta 25) en lugar de los 2 × 45 s, y deja el press.",
+   "Press: si salen las 3 series de 10 limpias y con esfuerzo 8 o menos, el próximo sábado pasa a 3 × 12 con 16 kg.",
    "Se mantiene en 25 min por la rodilla del sábado pasado, aunque el pulso ya cumplía para subir.",
    "Duerme 6 h o más."
   ],

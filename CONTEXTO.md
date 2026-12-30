@@ -77,7 +77,7 @@ ramas remotas; no estorba.
 - **Registro por ejercicio** (desde 4-nov): cada ejercicio de fuerza muestra una casilla por
   serie prellenada con lo planificado, casilla de kg donde aplica, y botón "tal cual". Los
   tests van sin prellenar, con la meta como pista. Se guarda en `dias[fecha].e`.
-- **Enfoque trote y abdominales (27-dic):** aprobado el 27-dic; desde la semana del 4-ene-2027 rige la regla 6d (sábado «fondo + abdomen corto», escalera de abdominales de 45/60/90 s los viernes, aceleraciones a 13,6 los lunes). Ya en la semana del 28-dic: test de abdominales a 20 cada 30 s y menos push-ups después de los tests.
+- **Enfoque trote y abdominales (corregido y aprobado el 29-dic):** miércoles tests + abdomen sin pecho, pecho al sábado (desde el 2-ene), viernes corto con abdominales primero, ritmo con escalera más rápida y aceleraciones del lunes desde el 25-ene. Reglas 6b, 6d y 12e.
 - **Progreso → Carrera (21-dic):** velocidad por semana de intervalos, ritmo y contrarreloj (con líneas de aprobar 13.6 y meta 14) y pulso promedio de trote y fondo (líneas 145 y 150). Solo sesiones marcadas completas; la contrarreloj se convierte a km/h con su tiempo.
 - **Gráficos de Progreso** alimentados con lo registrado, combinados con el histórico fijo
   hasta la semana del 12-18 oct.
