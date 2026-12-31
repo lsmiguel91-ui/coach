@@ -8,7 +8,7 @@ notas y datos del Garmin por día. Publicada como PWA instalable en GitHub Pages
 ## Instalar en Android
 
 Abre la dirección en Chrome → menú ⋮ → **Instalar aplicación**.
-Queda con ícono propio en la pantalla de inicio y abre a pantalla completa.
+Queda con ícono propio (el ojo dorado del logo personal con un cronómetro) en la pantalla de inicio y abre a pantalla completa.
 
 ## Primer uso
 
