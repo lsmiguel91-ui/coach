@@ -26,3 +26,5 @@ Tus notas y datos viven en Drive (`plan_entrenamiento_notas.json`), no aquí.
 
 Al publicar una versión nueva hay que subir `index.html` y la constante `VERSION`
 de `sw.js` en el mismo commit, para que el caché viejo se descarte.
+
+**Al cambiar el ícono, cambiar también el nombre de los archivos** (manifest y sw.js; hoy `icon-ojo-*.png`): Chrome no actualiza el ícono de la app ya instalada si la dirección es la misma (30-dic-2026).
